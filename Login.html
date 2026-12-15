@@ -2,610 +2,562 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sophie</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | My Portfolio</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #22174C;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: relative;
+    }
+
+    .logo {
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #f5c518;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: #f5c518;
+      color: #22174C;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px 15px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.97);
+      color: #1e293b;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    .login-box h1 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .field input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
+    #togglePassword {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #2563eb;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .forgot-row {
+      text-align: right;
+      margin-top: -5px;
+      margin-bottom: 20px;
+    }
+
+    .forgot-row button {
+      border: none;
+      background: none;
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .login-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .login-btn:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #94a3b8;
+      font-size: 13px;
+      margin: 22px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      background: #e2e8f0;
+      flex: 1;
+    }
+
+    .google-btn {
+      background: white;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .google-btn:hover {
+      background: #f1f5f9;
+    }
+
+    #message {
+      display: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .signup-text {
+      text-align: center;
+      margin-top: 22px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .signup-text a {
+      color: #2563eb;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: #dbeafe;
+      font-size: 13px;
+    }
+
+    @media (max-width: 500px) {
+      nav {
+        padding: 18px;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .login-box {
+        padding: 25px 20px;
+      }
+    }
+    footer {
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: auto;
+    background: #1B123D;
+    width: 100%;
+}
+
+        footer span {
+            color: #F5C518;
         }
-
-        :root {
-            --primary: #22174C;
-            --secondary: #f5c518;
-            --white: #ffffff;
-            --text: #333333;
-            --muted: #777777;
-            --border: #dddddd;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            width: 100%;
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            background: var(--primary);
-        }
-
-        .logo {
-            color: var(--white);
-            font-size: 30px;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 14px;
-            padding: 10px;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-
-        nav a:hover,
-        nav a.active {
-            background: var(--secondary);
-            color: var(--primary);
-        }
-
-        .login-section {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 45px 20px;
-        }
-
-        .login-box {
-            width: 100%;
-            max-width: 420px;
-            padding: 40px;
-            background: var(--white);
-            border-radius: 18px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-            animation: appear 0.6s ease;
-        }
-
-        .login-icon {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f1edff;
-            border-radius: 50%;
-            overflow: hidden;
-        }
-
-        .login-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        h1 {
-            text-align: center;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: var(--muted);
-            margin-bottom: 30px;
-            font-size: 14px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            color: var(--text);
-            margin-bottom: 8px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            outline: none;
-            font-size: 15px;
-            background: var(--white);
-        }
-
-        input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(34, 23, 76, 0.1);
-        }
-
-        .password-wrapper {
-            position: relative;
-        }
-
-        .password-wrapper input {
-            padding-right: 65px;
-        }
-
-        .toggle-password {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: transparent;
-            color: var(--primary);
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .login-button {
-            width: 100%;
-            padding: 14px;
-            background: var(--secondary);
-            color: var(--primary);
-            border: none;
-            border-radius: 7px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .login-button:hover {
-            background: #e0b400;
-        }
-
-        .login-button:disabled,
-        .google-button:disabled,
-        .forgot-button:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        .forgot-button {
-            display: block;
-            margin: 15px 0 20px auto;
-            border: none;
-            background: transparent;
-            color: var(--primary);
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .forgot-button:hover {
-            text-decoration: underline;
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--muted);
-            margin: 20px 0;
-            font-size: 13px;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .google-button {
-            width: 100%;
-            padding: 13px;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .google-button:hover {
-            background: #f5f5f5;
-        }
-
-        .google-letter {
-            color: #4285F4;
-            font-size: 21px;
-            font-weight: bold;
-        }
-
-        #message {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        #message:empty {
-            display: none;
-        }
-
-        .signup-text {
-            margin-top: 25px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .signup-text a,
-        .back-home {
-            color: var(--primary);
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .signup-text a:hover,
-        .back-home:hover {
-            text-decoration: underline;
-        }
-
-        .back-home {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: var(--white);
-            font-size: 13px;
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 900px) {
-            header {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 500px) {
-            header {
-                padding: 20px 12px;
-            }
-
-            nav a {
-                font-size: 12px;
-                padding: 8px;
-            }
-
-            .login-section {
-                padding: 30px 15px;
-            }
-
-            .login-box {
-                padding: 28px 22px;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-        }
-    </style>
+  </style>
 </head>
 
 <body>
 
-<header>
-    <a href="./index.html" class="logo">Sophie</a>
+ <header>
+    <a href="./index.html" class="logo">
+      Sophie<span>.</span>
+    </a>
 
-    <nav>
-       <a href="index.html">Home</a>
-             <a href="about.html">About</a>
-            <a href="service.html">Services</a>
-            <a href="skill.html">Skills</a>
-            <a href="education.html">Education</a>
-            <a href="Project.html">Projects</a>
-            <a href="Blog.html">Blog</a>
-            <a href="contact.html">Contact</a>
-            <a href="Login.html">Login</a>
+    <nav id="navLinks">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./service.html">Services</a>
+      <a href="./skill.html">Skills</a>
+      <a href="./education.html">Education</a>
+      <a href="./Project.html">Projects</a>
+      <a href="./Blog.html">Blog</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./Login.html">Login</a>
     </nav>
-</header>
+  </header>
 
-<main class="login-section">
-    <div class="login-box">
+  <main>
+    <section class="login-box">
+      <h1>Welcome Back!</h1>
+      <p class="subtitle">Login to continue to your portfolio.</p>
 
-        <div class="login-icon">
-            <img src="./sophie.pic-removebg-preview.png"
-                 alt="Sophie">
+      <div id="message" role="status" aria-live="polite"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
         </div>
 
-        <h1>Welcome Back!</h1>
-        <p class="subtitle">Login to your Sophie account</p>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" id="togglePassword">Show</button>
+          </div>
+        </div>
 
-        <form id="loginForm">
-
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email"
-                       id="email"
-                       placeholder="Enter your email"
-                       autocomplete="username"
-                       required>
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-
-                <div class="password-wrapper">
-                    <input type="password"
-                           id="password"
-                           placeholder="Enter your password"
-                           autocomplete="current-password"
-                           required>
-
-                    <button type="button"
-                            id="togglePassword"
-                            class="toggle-password">
-                        Show
-                    </button>
-                </div>
-            </div>
-
-            <button type="submit"
-                    id="loginButton"
-                    class="login-button">
-                LOGIN
-            </button>
-
-        </form>
-
-        <button type="button"
-                id="forgotPassword"
-                class="forgot-button">
+        <div class="forgot-row">
+          <button type="button" id="forgotPassword">
             Forgot Password?
+          </button>
+        </div>
+
+        <button type="submit" id="loginButton" class="btn login-btn">
+          LOGIN
         </button>
+      </form>
 
-        <div class="divider">OR</div>
+      <div class="divider">OR</div>
 
-        <button type="button"
-                id="googleLogin"
-                class="google-button">
-            <span class="google-letter">G</span>
-            Continue with Google
-        </button>
+      <button type="button" id="googleLogin" class="btn google-btn">
+        Continue with Google
+      </button>
 
-        <p id="message" role="status" aria-live="polite"></p>
+      <p class="signup-text">
+        Don't have an account?
+        <a href="signup.html">Sign Up</a>
+      </p>
+    </section>
+  </main>
 
-        <p class="signup-text">
-            Don't have an account?
-            <a href="./sign up.html">Sign Up</a>
-        </p>
-
-        <a href="./index.html" class="back-home">
-            ← Back to Home
-        </a>
-
-    </div>
-</main>
-
-<footer>
-    <p>&copy; 2026 Sophie. All rights reserved.</p>
-</footer>
+ <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
 
 <script type="module">
-    import { initializeApp } from
-        "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-    import {
-        getAuth,
-        signInWithEmailAndPassword,
-        sendPasswordResetEmail,
-        GoogleAuthProvider,
-        signInWithPopup
-    } from
-        "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    GoogleAuthProvider,
+    signInWithPopup,
+    onAuthStateChanged
+  } from
+    "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyDo8Mx05x298OWpQaDUAjUvYR2Ye-ELcUs",
-        authDomain: "dashboard-35801.firebaseapp.com",
-        projectId: "dashboard-35801",
-        storageBucket: "dashboard-35801.firebasestorage.app",
-        messagingSenderId: "605136367808",
-        appId: "1:605136367808:web:fb1f5708c1ad8a3545bd25",
-        measurementId: "G-W2W8LZLQ68"
-    };
+  console.log("LOGIN MODULE STARTED");
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider();
+  // Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAz11OV3cJv_PWBqKDVZuJ2hMd_at1kLV4",
+    authDomain: "project-4567f.firebaseapp.com",
+    projectId: "project-4567f",
+    storageBucket: "project-4567f.firebasestorage.app",
+    messagingSenderId: "836681219911",
+    appId: "1:836681219911:web:d47e7882e64184a1c75662",
+    measurementId: "G-QYCFMJQRWN"
+  };
 
-    const loginForm = document.getElementById("loginForm");
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const loginButton = document.getElementById("loginButton");
-    const togglePassword = document.getElementById("togglePassword");
-    const forgotPassword = document.getElementById("forgotPassword");
-    const googleLogin = document.getElementById("googleLogin");
-    const message = document.getElementById("message");
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
 
-    function showMessage(text, color) {
-        message.textContent = text;
-        message.style.color = color;
+  const form = document.getElementById("loginForm");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const loginButton = document.getElementById("loginButton");
+  const googleButton = document.getElementById("googleLogin");
+  const forgotButton = document.getElementById("forgotPassword");
+  const toggleButton = document.getElementById("togglePassword");
+  const message = document.getElementById("message");
+
+  // Display messages
+  function showMessage(text, success = false) {
+    if (!message) {
+      alert(text);
+      return;
     }
 
-    togglePassword.addEventListener("click", () => {
-        const hidden = passwordInput.type === "password";
+    message.style.display = "block";
+    message.textContent = text;
+    message.style.background = success ? "#dcfce7" : "#fee2e2";
+    message.style.color = success ? "#166534" : "#991b1b";
+  }
 
-        passwordInput.type = hidden ? "text" : "password";
-        togglePassword.textContent = hidden ? "Hide" : "Show";
+  // Friendly Firebase errors
+  function friendlyError(error) {
+    const errors = {
+      "auth/invalid-email":
+        "Please enter a valid email address.",
+      "auth/invalid-credential":
+        "Incorrect email or password.",
+      "auth/user-not-found":
+        "No account found with this email.",
+      "auth/wrong-password":
+        "Incorrect password.",
+      "auth/too-many-requests":
+        "Too many attempts. Please try again later.",
+      "auth/network-request-failed":
+        "Network error. Check your internet connection.",
+      "auth/popup-closed-by-user":
+        "Google login was cancelled.",
+      "auth/popup-blocked":
+        "Allow popups in your browser and try again.",
+      "auth/unauthorized-domain":
+        "Add your website domain in Firebase Authentication settings.",
+      "auth/operation-not-allowed":
+        "Enable this sign-in method in Firebase Console.",
+      "auth/user-disabled":
+        "This account has been disabled."
+    };
+
+    return errors[error.code] ||
+      "Something went wrong: " + (error.message || error.code);
+  }
+
+  // Check required HTML elements
+  if (!form || !emailInput || !passwordInput || !loginButton) {
+    showMessage(
+      "Login form elements are missing. Check your HTML IDs."
+    );
+    throw new Error("Required login HTML elements are missing.");
+  }
+
+  // EMAIL AND PASSWORD LOGIN
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      showMessage("Please enter your email and password.");
+      return;
+    }
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
+
+    if (googleButton) googleButton.disabled = true;
+    if (forgotButton) forgotButton.disabled = true;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+
+      showMessage("Login successful! Opening dashboard...", true);
+
+      setTimeout(() => {
+        window.location.href = "./dashboard.html";
+      }, 700);
+
+    } catch (error) {
+      console.error("Email login error:", error);
+      showMessage(friendlyError(error));
+
+    } finally {
+      loginButton.disabled = false;
+      loginButton.textContent = "LOGIN";
+
+      if (googleButton) googleButton.disabled = false;
+      if (forgotButton) forgotButton.disabled = false;
+    }
+  });
+
+  // FORGOT PASSWORD
+  if (forgotButton) {
+    forgotButton.addEventListener("click", async (event) => {
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        showMessage("Enter your email first to reset your password.");
+        emailInput.focus();
+        return;
+      }
+
+      forgotButton.disabled = true;
+      forgotButton.textContent = "Sending...";
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMessage(
+          "If an account exists for this email, a reset email will be sent. Check your inbox.",
+          true
+        );
+      } catch (error) {
+        console.error("Password reset error:", error);
+        showMessage(friendlyError(error));
+      } finally {
+        forgotButton.disabled = false;
+        forgotButton.textContent = "Forgot Password?";
+      }
     });
+  }
 
-    // EMAIL AND PASSWORD LOGIN
-    loginForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
+  // GOOGLE LOGIN
+  if (googleButton) {
+    googleButton.addEventListener("click", async (event) => {
+      event.preventDefault();
 
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
+      googleButton.disabled = true;
+      googleButton.textContent = "Connecting to Google...";
 
-        loginButton.disabled = true;
-        loginButton.textContent = "LOGGING IN...";
-        showMessage("Checking your account...", "#555555");
+      if (loginButton) loginButton.disabled = true;
 
-        try {
-            await signInWithEmailAndPassword(auth, email, password);
+      try {
+        await signInWithPopup(auth, googleProvider);
 
-            showMessage("Login successful! Opening dashboard...", "green");
-            window.location.assign("./dashboard.html");
+        showMessage("Google login successful! Opening dashboard...", true);
 
-        } catch (error) {
-            console.error("Firebase login error:", error.code);
+        setTimeout(() => {
+          window.location.href = "./dashboard.html";
+        }, 700);
 
-            const messages = {
-                "auth/invalid-credential": "Incorrect email or password.",
-                "auth/invalid-email": "Please enter a valid email address.",
-                "auth/user-disabled": "This account has been disabled.",
-                "auth/too-many-requests": "Too many attempts. Please try later.",
-                "auth/network-request-failed": "Check your internet connection.",
-                "auth/operation-not-allowed":
-                    "Enable Email/Password in Firebase Authentication."
-            };
+      } catch (error) {
+        console.error("Google login error:", error);
+        showMessage(friendlyError(error));
+      } finally {
+        googleButton.disabled = false;
+        googleButton.textContent = "Continue with Google";
 
-            showMessage(
-                messages[error.code] || "Login failed. Please try again.",
-                "red"
-            );
-
-            loginButton.disabled = false;
-            loginButton.textContent = "LOGIN";
-        }
+        if (loginButton) loginButton.disabled = false;
+      }
     });
+  }
 
-    // FORGOT PASSWORD
-    forgotPassword.addEventListener("click", async () => {
-        const email = emailInput.value.trim();
+  // SHOW / HIDE PASSWORD
+  if (toggleButton) {
+    toggleButton.addEventListener("click", (event) => {
+      event.preventDefault();
 
-        if (!email) {
-            showMessage(
-                "Enter your email address above first.",
-                "red"
-            );
-            emailInput.focus();
-            return;
-        }
+      const hidden = passwordInput.type === "password";
 
-        forgotPassword.disabled = true;
-        showMessage("Sending password reset email...", "#555555");
-
-        try {
-            await sendPasswordResetEmail(auth, email);
-
-            showMessage(
-                "If this email is registered, a password reset email has been sent. Check your inbox and spam folder.",
-                "green"
-            );
-
-        } catch (error) {
-            console.error("Password reset error:", error.code);
-
-            const messages = {
-                "auth/invalid-email": "Please enter a valid email address.",
-                "auth/too-many-requests":
-                    "Too many attempts. Please try again later.",
-                "auth/network-request-failed":
-                    "Check your internet connection."
-            };
-
-            showMessage(
-                messages[error.code] ||
-                "Unable to send reset email. Check your Firebase settings.",
-                "red"
-            );
-
-        } finally {
-            forgotPassword.disabled = false;
-        }
+      passwordInput.type = hidden ? "text" : "password";
+      toggleButton.textContent = hidden ? "Hide" : "Show";
+      toggleButton.setAttribute("aria-label",
+        hidden ? "Hide password" : "Show password");
     });
+  }
 
-    // GOOGLE LOGIN
-    googleLogin.addEventListener("click", async () => {
-        googleLogin.disabled = true;
-        googleLogin.textContent = "Connecting to Google...";
-
-        try {
-            await signInWithPopup(auth, googleProvider);
-
-            showMessage("Google login successful!", "green");
-            window.location.assign("./dashboard.html");
-
-        } catch (error) {
-            console.error("Google login error:", error.code);
-
-            const messages = {
-                "auth/popup-closed-by-user":
-                    "Google login was cancelled. Please try again.",
-                "auth/popup-blocked":
-                    "Allow popups in your browser and try again.",
-                "auth/unauthorized-domain":
-                    "Add your website domain to Firebase Authorized domains.",
-                "auth/operation-not-allowed":
-                    "Enable Google sign-in in Firebase Authentication.",
-                "auth/network-request-failed":
-                    "Check your internet connection."
-            };
-
-            showMessage(
-                messages[error.code] ||
-                "Google login failed. Please try again.",
-                "red"
-            );
-
-        } finally {
-            googleLogin.disabled = false;
-            googleLogin.innerHTML =
-                '<span class="google-letter">G</span> Continue with Google';
-        }
-    });
+  console.log("Firebase Login initialized successfully.");
 </script>
-
 </body>
 </html>
+

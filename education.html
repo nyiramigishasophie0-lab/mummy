@@ -6,110 +6,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Education</title>
-<style>* {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>* 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        :root {
-            --primary: #22174C;
-            --secondary: #f5c518;
-            --white: #ffffff;
-            --text: #333333;
-            --muted: #777777;
-            --border: #dddddd;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #22174C;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+/* HEADER */
+header {
+    width: 100%;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #22174C;
+}
 
-        /* HEADER */
-        header {
-            width: 100%;
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            background: var(--primary);
-        }
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
 
-        .logo {
-            color: var(--white);
-            font-size: 30px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
 
-        .logo span {
-            color: var(--secondary);
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
 
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+nav a:hover,
+nav a.active {
+    background: #F5C518;
+    color: #22174C;
+}
 
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 14px;
-            padding: 10px;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-
-        nav a:hover,
-        nav a.active {
-            background: var(--secondary);
-            color: var(--primary);
-        }
-
-
+/* EDUCATION */
 .education {
     text-align: center;
-    padding: 60px 20px;
+    padding: 140px 20px 70px;
 }
 
 .education h1 {
     color: white;
-    font-size: 35px;
+    font-size: 38px;
     margin-bottom: 50px;
 }
 
 .education h1 span {
-    color: yellow;
+    color: #F5C518;
 }
 
 .education-container {
     display: flex;
     justify-content: center;
+    align-items: stretch;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
 .education-box {
-    background-color: #4D4E4F;
+    background: #4D4E4F;
     color: white;
     width: 300px;
     min-height: 280px;
-    padding: 25px;
-    border-radius: 8px;
+    padding: 30px 25px;
+    border-radius: 10px;
+    transition: 0.3s;
 }
 
 .education-box h2 {
-    color: yellow;
-    font-size: 22px;
-    margin-bottom: 15px;
+    color: #F5C518;
+    font-size: 21px;
+    margin-bottom: 20px;
 }
 
 .education-box h3 {
@@ -118,21 +108,72 @@
 }
 
 .education-box p {
-    line-height: 1.6;
+    line-height: 1.7;
     font-size: 15px;
+    margin-bottom: 12px;
 }
 
-.education-box .date {
-    color: rgb(252, 251, 251);
-    margin-top: 20px;
-    font-weight: bold;
+.education-box:hover {
+    border: 2px solid #F5C518;
+    transform: translateY(-10px);
 }
 
+/* MOBILE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
 
- .education-box:hover {
-            border: 3px solid yellow;
-            transform: translate(-10px);
+    nav {
+        justify-content: center;
+    }
+
+    .education {
+        padding-top: 80px;
+    }
+
+    .education-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .education-box {
+        width: 100%;
+        max-width: 500px;
+    }
+}
+ footer {
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: auto;
+    background: #1B123D;
+    width: 100%;
+}
+
+        footer span {
+            color: #F5C518;
         }
+        html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > section {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
 </style>
 </head>
 
@@ -194,10 +235,9 @@
                 <h3>Advanced level - CSA</h3>
                 <p>2022 - 2025</p>
                 <p>
-    2026 – Present</p>
+    
                                     
 <p>
-  
      Learning web development, 
      programming,HTML, CSS, JavaScript,
       GitHub, and software development
@@ -221,14 +261,12 @@
                  interfaces, portfolio designs,
                   and modern website layouts.
                </p>
-
-             
-
             </div>
-
         </div> 
-      
     </section>
+ <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
 
 </body>
 

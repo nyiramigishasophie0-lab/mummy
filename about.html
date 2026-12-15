@@ -1,31 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>About Me | Sophie</title>
+
     <style>
-* {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary: #22174C;
-            --secondary: #f5c518;
-            --white: #ffffff;
-            --text: #333333;
-            --muted: #777777;
-            --border: #dddddd;
-        }
-
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background:#22174C;
+            font-family: Arial, sans-serif;
+            background: #22174C;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         /* HEADER */
@@ -37,18 +28,18 @@
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
-            background: var(--primary);
+            background: #22174C;
         }
 
         .logo {
-            color: var(--white);
+            color: white;
             font-size: 30px;
             font-weight: bold;
             text-decoration: none;
         }
 
         .logo span {
-            color: var(--secondary);
+            color: #F5C518;
         }
 
         nav {
@@ -60,7 +51,7 @@
         }
 
         nav a {
-            color: var(--white);
+            color: white;
             text-decoration: none;
             font-size: 14px;
             padding: 10px;
@@ -70,61 +61,126 @@
 
         nav a:hover,
         nav a.active {
-            background: var(--secondary);
-            color: var(--primary);
+            background: #F5C518;
+            color: #22174C;
         }
 
-.about {
-    background: #22174C;
-    display: flex;
-    align-items: center;
-    gap: 60px;
-    padding: 80px 8%;
-    min-height: 70vh;
-}
+        /* ABOUT SECTION */
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 70px;
+            padding: 70px 8%;
+            min-height: 80vh;
+        }
 
-.about-image img {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-}
+        .about-image {
+            width: 40%;
+            text-align: center;
+        }
 
-.about-text {
-    width: 50%;
-}
+        .about-image img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #F5C518;
+        }
 
-.about-text h2 {
-    color: white;
-    font-size: 35px;
-}
+        .about-text {
+            width: 55%;
+        }
 
-.about-text h2 span {
-    color: #FFD700;
-}
+        .about-text h2 {
+            color: white;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
 
-.about-text p {
-    color: white;
-    font-size: 18px;
-    line-height: 1.6;
-    margin: 20px 0;
-}
+        .about-text h2 span {
+            color: #F5C518;
+        }
 
-.about-text button {
-    background: #FFD700;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-}
+        .about-text p {
+            color: white;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .about-text button {
+            background: #F5C518;
+            color: #22174C;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .about-text button:hover {
+            background: white;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .about {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 6%;
+            }
+
+            .about-image,
+            .about-text {
+                width: 100%;
+            }
+
+            .about-image img {
+                width: 230px;
+                height: 230px;
+            }
+
+            .about-text h2 {
+                font-size: 32px;
+            }
+
+            .about-text p {
+                font-size: 16px;
+            }
+        }
+         footer {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            background: #1A1239;
+            margin-top: 30px;
+        }
+
+        footer span {
+            color: #F5C518;
+        }
     </style>
 </head>
+
 <body>
+
     <header>
 
-        <div class="logo">Sophie</div>
+        <div class="logo">Sophie<span>.</span></div>
 
         <nav>
-           <a href="index.html">Home</a>
-             <a href="about.html">About</a>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
             <a href="service.html">Services</a>
             <a href="skill.html">Skills</a>
             <a href="education.html">Education</a>
@@ -132,29 +188,42 @@
             <a href="Blog.html">Blog</a>
             <a href="contact.html">Contact</a>
             <a href="Login.html">Login</a>
-            
         </nav>
 
     </header>
-<section class="about" id="about">
 
-    <div class="about-image">
-        <img src="./sophie.pic-removebg-preview.png" alt="Sophie">
-    </div>
+    <section class="about" id="about">
 
-    <div class="about-text">
-        <h2>About <span>Me</span></h2>
+        <div class="about-image">
+            <img src="./sophie.pic-removebg-preview.png" alt="Sophie">
+        </div>
 
-        <p>
-            Frontend Developer | UI/UX Enthusiast
-I’m Sophie, a passionate Frontend Developer who enjoys creating responsive, user-friendly,
- and modern websites. I use HTML, CSS, JavaScript, Figma, and GitHub to bring ideas to life.
+        <div class="about-text">
 
-        </p>
+            <h2>About <span>Me</span></h2>
+
+            <p>
+                Hello! I'm Sophie, a passionate Frontend Developer
+                and UI/UX enthusiast. I enjoy creating modern,
+                responsive, and user-friendly websites.
+
+                I work with HTML, CSS, JavaScript, Figma, and GitHub
+                to turn creative ideas into reality. I am always
+                learning new technologies and improving my skills
+                to become a better Software Developer.
+            </p>
+
+            <button onclick="window.location.href='contact.html'">
+                Contact Me
+            </button>
+
+        </div>
+
+    </section>
+    <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
 
 
-    </div>
-
-</section>
 </body>
 </html>

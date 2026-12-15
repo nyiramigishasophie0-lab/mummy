@@ -1,312 +1,700 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>My Projects - Sophie</title>
+    <title>My Blogs - Sophie</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #22174C;
-    color: #333;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: #22174C;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-/* HEADER */
-header {
-    padding: 20px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
+        /* HEADER */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-.logo {
-    font-size: 30px;
-    font-weight: bold;
-    color: white;
-    text-decoration: none;
-}
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
 
-.logo span {
-    color: #f5c518;
-}
+        .logo span {
+            color: #f5c518;
+        }
 
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-}
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 10px;
-    border-radius: 5px;
-    font-size: 14px;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
 
-nav a:hover,
-nav a.active {
-    background: #f5c518;
-    color: #22174C;
-}
+        nav a:hover,
+        nav a.active {
+            background: #f5c518;
+            color: #22174C;
+        }
 
-/* PROJECTS SECTION */
-.blog {
-    padding: 60px 5%;
-    text-align: center;
-}
+        /* BLOG SECTION */
+        .blog {
+            padding: 100px 5%;
+            text-align: center;
+            flex: 1;
+        }
 
-.blog h1 {
-    color: white;
-    font-size: 36px;
-    margin-bottom: 15px;
-}
+        .blog h1 {
+            color: white;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
 
-.blog h1 span {
-    color: #f5c518;
-}
+        .blog h1 span {
+            color: #f5c518;
+        }
 
-.intro {
-    color: white;
-    margin-bottom: 40px;
-    line-height: 1.7;
-}
+        .intro {
+            color: white;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
 
-.blog-container {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 30px;
-}
+        /* BLOG CONTAINER */
+        .blog-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
 
-.blog-item {
-    width: 350px;
-    max-width: 100%;
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s;
-}
+        /* BLOG CARD */
+        .blog-item {
+            width: 300px;
+            height: 450px;
+            max-width: 100%;
+            background: #4D4E4D;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            transition: background 0.3s, transform 0.3s;
+        }
 
-.blog-item:hover {
-    transform: translateY(-5px);
-}
+        .blog-item:hover {
+            
+         border: 2px solid #F5C518;
 
-.blog-item img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-}
+        }
 
-.blog-content {
-    padding: 22px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
+        /* BLOG IMAGE */
+        .blog-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
 
-.blog-content h2 {
-    color: #22174C;
-    margin-bottom: 12px;
-}
+        /* BLOG CONTENT */
+        .blog-content {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
 
-.blog-content p {
-    line-height: 1.7;
-    color: #555;
-    flex: 1;
-}
+        .blog-content .category {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
 
-.blog-btn {
-    display: inline-block;
-    align-self: flex-start;
-    margin-top: 20px;
-    padding: 22px 22px;
-    border: none;
-    border-radius: 5px;
-    background: #f5c518;
-    color: #22174C;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none;
-    transition: 0.3s;
-}
+        .blog-content h2 {
+            color: #f5c518;
+            font-size: 15px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
 
-.blog-btn:hover {
-    background: #22174C;
-    color: white;
-}
+        .blog-content p {
+            color: white;
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
 
-/* FOOTER */
-footer {
+        /* HOVER TEXT */
+        .blog-item:hover .blog-content h2,
+        .blog-item:hover .blog-content .category,
+        .blog-item:hover .blog-content p {
+            color: #22174C;
+        }
+
+        /* EMPTY / ERROR MESSAGE */
+        .message {
+            width: 100%;
+            color: white;
+            line-height: 1.8;
+            padding: 20px;
+            text-align: center;
+        }
+
+       
+ footer {
     color: white;
     text-align: center;
     padding: 25px;
-    margin-top: 30px;
+    margin-top: auto;
+    background: #1B123D;
+    width: 100%;
 }
 
-/* MOBILE */
-@media (max-width: 600px) {
-    header {
-        justify-content: center;
-    }
+        footer span {
+            color: #F5C518;
+        }
 
-    nav {
-        justify-content: center;
-    }
+        /* MOBILE */
+        @media (max-width: 600px) {
 
-    .blog {
-        padding: 40px 5%;
-    }
+            header {
+                justify-content: center;
+            }
 
-    .blog h1 {
-        font-size: 30px;
-    }
-}
-</style>
+            nav {
+                justify-content: center;
+            }
+
+            .blog {
+                padding: 50px 5%;
+            }
+
+            .blog h1 {
+                font-size: 30px;
+            }
+
+            .blog-item {
+                width: 225px;
+                height: 300px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header>
-    <a href="index.html" class="logo">Sophie<span>.</span></a>
+    <!-- HEADER -->
+    <header>
 
-    <nav>
-        <a href="index.html">Home</a>
-             <a href="about.html">About</a>
+        <a href="index.html" class="logo">
+            Sophie<span>.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
             <a href="service.html">Services</a>
             <a href="skill.html">Skills</a>
             <a href="education.html">Education</a>
             <a href="Project.html">Projects</a>
-            <a href="Blog.html">Blog</a>
+            <a href="Blog.html" class="active">Blog</a>
             <a href="contact.html">Contact</a>
             <a href="Login.html">Login</a>
-    </nav>
-</header>
+        </nav>
 
-<!-- MY PROJECTS -->
-<section class="blog" id="blogList">
+    </header>
 
-    <h1>My <span>Blogs</span></h1>
 
-    <p class="intro">
-        Welcome to my projects! Explore the websites and applications
-        I have created using my coding skills. Click Read More to
-        open and try each project.
-    </p>
+    <!-- BLOG SECTION -->
+    <section class="blog">
 
-    <div class="blog-container">
+        <h1>My <span>Blogs</span></h1>
 
-        <!-- PROJECT 1: CALCULATOR -->
-        <div class="blog-item">
+        <p class="intro">
+            Welcome to my blog! Explore my journey, ideas, and experiences
+            in coding, software development, and technology.
+        </p>
 
-            <img
-                src="blog1.jpg"
-                alt="Calculator App"
-            >
+        <div class="blog-container" id="blogsContainer"></div>
 
-            <div class="blog-content">
-                <h2>My Journey in Coding</h2>
+    </section>
 
-                <p>
-                   My name is Sophie Nyiramigisha, and
-                    I am a student of Coding and Software Development. 
-                    I have a strong interest in technology, creativity, and problem-solving. 
-                    My journey in coding is helping me develop new 
-                   skills and discover the many opportunities available in the world of technology.
-                </p>
 
-                <a
-                    href="https://codingjouney.blogspot.com/2026/05/my-journey-in-learning-coding.html"
-                    class="blog-btn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Read More
-                </a>
-            </div>
-        </div>
+     <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
 
-        <!-- PROJECT 2: RESTAURANT WEBSITE -->
-        <div class="blog-item">
 
-            <img
-                src="blog2.jpg"
-                alt="Restaurant Website"
-            >
+    <!-- FIREBASE -->
+    <script type="module">
 
-            <div class="blog-content">
-                <h2>Software Developer</h2>
+        import { initializeApp } from
+            "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
-                <p>
-                    Everyone has dreams and goals that motivate them to work hard and improve their
-                     lives. For me, one of my biggest dreams is to become
-                      a professional software developer.
-                </p>
+        import {
+            getAuth,
+            onAuthStateChanged
+        } from
+            "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-                <a
-                    href="https://codingjouney.blogspot.com/2026/10/my-goals-and-dreams-as-future-software.html"
-                    class="blog-btn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Read More
-                </a>
-            </div>
-        </div>
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            doc,
+            setDoc,
+            serverTimestamp
+        } from
+            "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-        <!-- PROJECT 3: STUDENT RESULTS -->
-        <div class="blog-item">
 
-            <img
-                src="blog 3.jpg"
-                alt="Student Results"
-            >
+        // FIREBASE CONFIGURATION
+        const firebaseConfig = {
 
-            <div class="blog-content">
-                <h2>Technology</h2>
+            apiKey: "AIzaSyAz11OV3cJv_PWBqKDVZuJ2hMd_at1kLV4",
 
-                <p>
-Technology has become an important part of modern education.
- It has changed the way students learn, teachers teach, 
- and people share knowledge. Today, students can use computers, smartphones, and the internet
- to access educational resources and develop new skills.
-                </p>
+            authDomain: "project-4567f.firebaseapp.com",
 
-                <a
-                    href="https://codingjouney.blogspot.com/2026/10/the-importance-of-technology-in.html"
-                    class="blog-btn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Read More
-                </a>
-            </div>
-        </div>
+            projectId: "project-4567f",
 
-    </div>
-</section>
+            storageBucket: "project-4567f.firebasestorage.app",
 
-<!-- FOOTER -->
-<footer>
-    <p>&copy; 2026 Sophie. All rights reserved.</p>
-</footer>
+            messagingSenderId: "836681219911",
+
+            appId: "1:836681219911:web:d47e7882e64184a1c75662",
+
+            measurementId: "G-QYCFMJQRWN"
+
+        };
+
+
+        const ADMIN_UID = "oDMgn0w1FPYIFRN9UUAv98rNpkg1";
+
+
+        const app = initializeApp(firebaseConfig);
+
+        const auth = getAuth(app);
+
+        const db = getFirestore(app);
+
+        const blogsContainer =
+            document.getElementById("blogsContainer");
+
+
+        // FOUR BLOGS
+        const myBlogs = [
+
+            {
+                id: "my-journey-into-software-development",
+
+                title: "My Journey into Software Development",
+
+                category: "Technology & Innovation",
+
+                image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900",
+
+                content: `Technology plays an important role in our everyday lives. My passion for technology has inspired me to learn software development and discover how digital solutions are created.
+
+My name is Sophie, and I am a student interested in software development, web design, and computer systems. I enjoy learning new technologies and finding ways to use them to solve real-world problems.
+
+MY LEARNING JOURNEY
+
+I have gained experience in HTML, CSS, JavaScript, and React. These technologies have helped me understand how websites and interactive applications are developed.
+
+PROJECTS I HAVE BUILT
+
+Some of my projects include Marquee TV Shows Catalog, BookHub, and my Personal Portfolio Website. Each project has helped me improve my coding skills and gain practical experience.
+
+MY FUTURE GOALS
+
+My goal is to continue learning, build useful applications, explore Artificial Intelligence, and become a professional Software Developer.
+
+I believe that every small step in learning brings me closer to achieving my dreams.`
+
+            },
+
+            {
+                id: "my-passion-for-web-development",
+
+                title: "My Passion for Web Development",
+
+                category: "Web Development",
+
+                image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=900",
+
+                content: `Web development is one of the areas of technology that I enjoy learning. It allows me to turn ideas into websites that people can use.
+
+WHY I LOVE WEB DEVELOPMENT
+
+I enjoy creating website layouts, choosing colors, organizing content, and making pages attractive and easy to navigate.
+
+WHAT I HAVE LEARNED
+
+Through practice, I have gained experience with HTML, CSS, and JavaScript. I have learned how HTML structures a webpage, how CSS makes it beautiful, and how JavaScript adds interactive features.
+
+MY PRACTICAL EXPERIENCE
+
+Building my personal portfolio has helped me apply these skills. I have also learned that testing and improving a website are important parts of development.
+
+MY NEXT STEP
+
+I want to continue improving my skills, explore modern web technologies, and create websites that provide useful experiences for people.`
+
+            },
+
+            {
+                id: "learning-react-through-projects",
+
+                title: "Learning React Through Projects",
+
+                category: "Programming",
+
+                image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=900",
+
+                content: `Learning React has been an important part of my software development journey. It has introduced me to a different way of building interactive websites.
+
+UNDERSTANDING REACT
+
+React helps developers create user interfaces using reusable components. It makes it easier to organize code and manage information displayed on a webpage.
+
+LEARNING THROUGH PRACTICE
+
+I believe practical projects are one of the best ways to understand programming. By building applications, I can apply what I learn and discover areas where I need to improve.
+
+MY MARQUEE PROJECT
+
+One of my projects is Marquee TV Shows Catalog. I used React to display TV show information from an API and explored chatbot integration to assist users.
+
+WHAT I HAVE GAINED
+
+This experience has improved my understanding of components, APIs, and application development.
+
+MY GOAL
+
+I will continue practicing React and building more useful applications as I grow as a developer.`
+
+            },
+
+            {
+                id: "exploring-artificial-intelligence",
+
+                title: "Exploring Artificial Intelligence",
+
+                category: "Technology & Innovation",
+
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900",
+
+                content: `Artificial Intelligence is an exciting area of modern technology. It is changing how people interact with computers and digital applications.
+
+MY INTEREST IN AI
+
+I am interested in understanding how Artificial Intelligence works and how it can help developers create more useful applications.
+
+AI IN SOFTWARE DEVELOPMENT
+
+AI can support different tasks, improve user experiences, and make applications more interactive when it is used responsibly.
+
+MY PRACTICAL EXPERIENCE
+
+In my Marquee TV Shows Catalog project, I explored chatbot integration. This helped me understand how an AI chatbot can assist users when they interact with an application.
+
+WHAT I WANT TO LEARN
+
+I would like to learn more about AI tools, chatbot development, and how intelligent systems can solve everyday problems.
+
+MY FUTURE VISION
+
+My goal is to combine my software development skills with new technologies to create helpful and innovative digital solutions.`
+
+            }
+
+        ];
+
+
+        // ESCAPE HTML
+        function escapeHTML(value = "") {
+
+            return String(value).replace(/[&<>"']/g, character => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+
+            })[character]);
+
+        }
+
+
+        // CHECK IMAGE URL
+        function safeURL(value = "") {
+
+            try {
+
+                const url = new URL(String(value));
+
+                if (
+                    url.protocol === "https:" ||
+                    url.protocol === "http:"
+                ) {
+
+                    return url.href;
+
+                }
+
+            } catch (error) {
+
+                return "";
+
+            }
+
+            return "";
+
+        }
+
+
+        // DISPLAY BLOG CARDS
+        function displayBlogs(blogs) {
+
+            if (!blogs.length) {
+
+                blogsContainer.innerHTML =
+                    '<p class="message">No blogs published yet.</p>';
+
+                return;
+
+            }
+
+            blogsContainer.innerHTML = blogs.map(blog => {
+
+                const title = escapeHTML(
+                    blog.title || "Untitled Blog"
+                );
+
+                const content = escapeHTML(
+                    blog.content || blog.description || ""
+                );
+
+                const category = escapeHTML(
+                    blog.category || "Technology"
+                );
+
+                const imageURL = safeURL(
+                    blog.image || blog.imageUrl || ""
+                );
+
+
+                return `
+
+                    <article class="blog-item">
+
+                        ${
+                            imageURL
+                                ? `<img
+                                    src="${escapeHTML(imageURL)}"
+                                    alt="${title}"
+                                    loading="lazy"
+                                  >`
+                                : ""
+                        }
+
+                        <div class="blog-content">
+
+                            <span class="category">
+                                ${category}
+                            </span>
+
+                            <h2>${title}</h2>
+
+                            <p>${content}</p>
+
+                        </div>
+
+                    </article>
+
+                `;
+
+            }).join("");
+
+        }
+
+
+        // SHOW LOCAL BLOGS IMMEDIATELY
+        displayBlogs(myBlogs);
+
+
+        // SAVE FOUR BLOGS TO FIRESTORE
+        async function saveMyBlogs(user) {
+
+            if (!user || user.uid !== ADMIN_UID) {
+
+                return;
+
+            }
+
+            const saveTasks = myBlogs.map(blog => {
+
+                const blogRef = doc(db, "blogs", blog.id);
+
+                return setDoc(blogRef, {
+
+                    title: blog.title,
+
+                    category: blog.category,
+
+                    content: blog.content,
+
+                    image: blog.image,
+
+                    createdBy: user.uid,
+
+                    updatedAt: serverTimestamp()
+
+                }, { merge: true });
+
+            });
+
+            await Promise.all(saveTasks);
+
+            console.log("All four blogs saved successfully.");
+
+        }
+
+
+        // LOAD BLOGS FROM FIRESTORE
+        async function loadBlogs() {
+
+            try {
+
+                const snapshot = await getDocs(
+                    collection(db, "blogs")
+                );
+
+                const firebaseBlogs = snapshot.docs.map(item => ({
+
+                    id: item.id,
+
+                    ...item.data()
+
+                }));
+
+
+                // COMBINE LOCAL AND FIREBASE BLOGS
+                const allBlogs = new Map();
+
+                myBlogs.forEach(blog => {
+
+                    allBlogs.set(blog.id, blog);
+
+                });
+
+                firebaseBlogs.forEach(blog => {
+
+                    const existingBlog = allBlogs.get(blog.id) || {};
+
+                    allBlogs.set(blog.id, {
+
+                        ...existingBlog,
+
+                        ...blog,
+
+                        image: blog.image || blog.imageUrl || existingBlog.image || ""
+
+                    });
+
+                });
+
+
+                const blogs = Array.from(allBlogs.values());
+
+                // DISPLAY BLOGS
+                displayBlogs(blogs);
+
+                console.log(
+                    "Total blogs displayed:",
+                    blogs.length
+                );
+
+
+            } catch (error) {
+
+                console.error("Error loading blogs:", error);
+
+                // LOCAL BLOGS REMAIN VISIBLE
+                console.log("Showing local blogs instead.");
+
+            }
+
+        }
+
+
+        // AUTHENTICATION
+        onAuthStateChanged(auth, async user => {
+
+            // SHOW AVAILABLE BLOGS FIRST
+            loadBlogs();
+
+            // ADMIN SAVES BLOGS IN THE BACKGROUND
+            if (user && user.uid === ADMIN_UID) {
+
+                try {
+
+                    await saveMyBlogs(user);
+
+                    await loadBlogs();
+
+                } catch (error) {
+
+                    console.error(
+                        "Error saving blogs:",
+                        error
+                    );
+
+                }
+
+            }
+
+        });
+
+    </script>
 
 </body>
+
 </html>

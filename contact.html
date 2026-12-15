@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +23,6 @@
             color: white;
         }
 
-        /* NAVIGATION */
         .navigation {
             display: flex;
             align-items: center;
@@ -39,16 +39,7 @@
         }
 
         .logo span {
-            color: hsl(20, 23%, 97%);
-        }
-
-        .logo b {
             color: white;
-        }
-
-        .logo i {
-            color: white;
-            font-style: normal;
         }
 
         .menu {
@@ -72,7 +63,6 @@
             border-radius: 5px;
         }
 
-        /* CONTACT SECTION */
         .contact {
             width: 90%;
             max-width: 1000px;
@@ -101,7 +91,6 @@
             align-items: center;
             gap: 15px;
             padding: 20px;
-           
         }
 
         .icon {
@@ -115,15 +104,15 @@
         }
 
         .icon i {
-            color: #ffffff;
+            color: white;
             font-size: 19px;
         }
-        .icon:hover{
-             background:#22174c;
-             color: white;
-             transform: translateY(-3px);
-        }
 
+        .icon:hover {
+            background: #22174c;
+            color: white;
+            transform: translateY(-3px);
+        }
 
         .contact-card h3 {
             margin-bottom: 7px;
@@ -131,17 +120,16 @@
         }
 
         .contact-card p {
-            color: #ffffff;
+            color: white;
             font-size: 14px;
             line-height: 1.6;
         }
 
-        /* FORM */
         .contact-form {
             background: #22174c;
             padding: 25px;
             border-radius: 12px;
-            border: 1px solid #22174c;
+            border: 1px solid #ffffff;
         }
 
         .form-row {
@@ -159,9 +147,9 @@
         .contact-form input,
         .contact-form textarea {
             width: 100%;
-            background:#22174c;
+            background: #22174c;
             color: white;
-            border: 1px solid #ffffff;
+            border: 1px solid white;
             outline: none;
             border-radius: 8px;
             padding: 14px;
@@ -176,7 +164,7 @@
 
         .contact-form input::placeholder,
         .contact-form textarea::placeholder {
-            color: #ffffff;
+            color: white;
         }
 
         .contact-form textarea {
@@ -191,7 +179,7 @@
             border: none;
             border-radius: 8px;
             background: yellow;
-            color: white;
+            color: #22174c;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
@@ -200,7 +188,7 @@
 
         .send:hover {
             background: white;
-            color: yellow;
+            color: #22174c;
             transform: translateY(-2px);
         }
 
@@ -215,8 +203,35 @@
             line-height: 1.6;
         }
 
-        
-        
+        @media (max-width: 650px) {
+            .navigation {
+                justify-content: center;
+            }
+
+            .menu {
+                justify-content: center;
+            }
+
+            .container,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                margin-top: 25px;
+            }
+        }
+         footer {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            background: #1A1239;
+            margin-top: 30px;
+        }
+
+        footer span {
+            color: #F5C518;
+        }
     </style>
 </head>
 
@@ -229,13 +244,13 @@
 
         <ul class="menu">
             <a href="index.html">Home</a>
-             <a href="about.html">About</a>
+            <a href="about.html">About</a>
             <a href="service.html">Services</a>
             <a href="skill.html">Skills</a>
             <a href="education.html">Education</a>
             <a href="Project.html">Projects</a>
             <a href="Blog.html">Blog</a>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="active">Contact</a>
             <a href="Login.html">Login</a>
         </ul>
     </header>
@@ -287,6 +302,7 @@
                         type="text"
                         id="name"
                         placeholder="Your name"
+                        maxlength="100"
                         required>
                 </div>
 
@@ -296,6 +312,7 @@
                         type="tel"
                         id="phone"
                         placeholder="Your phone number"
+                        maxlength="30"
                         required>
                 </div>
             </div>
@@ -305,12 +322,14 @@
                 type="email"
                 id="email"
                 placeholder="your@email.com"
+                maxlength="150"
                 required>
 
             <label for="message">Message</label>
             <textarea
                 id="message"
                 placeholder="Write your message..."
+                maxlength="5000"
                 required></textarea>
 
             <button type="submit" class="send" id="sendButton">
@@ -321,91 +340,106 @@
             <p id="formStatus" role="status" aria-live="polite"></p>
 
         </form>
+
     </section>
-    <script>
+    <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
+
+
+    <script type="module">
         "use strict";
 
-        // Display current year
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+        import { initializeApp } from
+            "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-        // Contact form
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            serverTimestamp
+        } from
+            "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAz11OV3cJv_PWBqKDVZuJ2hMd_at1kLV4",
+            authDomain: "project-4567f.firebaseapp.com",
+            projectId: "project-4567f",
+            storageBucket: "project-4567f.firebasestorage.app",
+            messagingSenderId: "836681219911",
+            appId: "1:836681219911:web:d47e7882e64184a1c75662",
+            measurementId: "G-QYCFMJQRWN"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
         const form = document.getElementById("contactForm");
         const statusMessage = document.getElementById("formStatus");
         const sendButton = document.getElementById("sendButton");
 
-        // This key must match the Dashboard key
-        const CONTACTS_KEY = "portfolioMessages";
+        const originalButtonHTML =
+            '<i class="fa-solid fa-paper-plane"></i> Send Message';
 
-        form.addEventListener("submit", function (event) {
+        form.addEventListener("submit", async (event) => {
+
             event.preventDefault();
 
-            const contact = {
-                id: Date.now().toString(),
-                name: document.getElementById("name").value.trim(),
-                phone: document.getElementById("phone").value.trim(),
-                email: document.getElementById("email").value.trim(),
-                message: document.getElementById("message").value.trim(),
-                status: "Unread",
-                createdAt: new Date().toISOString()
-            };
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
 
-            if (
-                !contact.name ||
-                !contact.phone ||
-                !contact.email ||
-                !contact.message
-            ) {
+            if (!name || !phone || !email || !message) {
                 statusMessage.textContent =
                     "Please complete all fields.";
                 statusMessage.style.color = "#ff7777";
                 return;
             }
 
+            sendButton.disabled = true;
+            sendButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+            statusMessage.textContent = "";
+
             try {
-                const existingMessages = JSON.parse(
-                    localStorage.getItem(CONTACTS_KEY) || "[]"
-                );
 
-                if (!Array.isArray(existingMessages)) {
-                    throw new Error("Saved contact data is invalid.");
-                }
-
-                existingMessages.push(contact);
-
-                localStorage.setItem(
-                    CONTACTS_KEY,
-                    JSON.stringify(existingMessages)
-                );
-
-                // Confirm the message was actually saved
-                const savedMessages = JSON.parse(
-                    localStorage.getItem(CONTACTS_KEY) || "[]"
-                );
-
-                const saved = savedMessages.some(
-                    item => item.id === contact.id
-                );
-
-                if (!saved) {
-                    throw new Error("Message could not be verified.");
-                }
+                await addDoc(collection(db, "portfolioMessages"), {
+                    name,
+                    phone,
+                    email,
+                    message,
+                    status: "Unread",
+                    createdAt: serverTimestamp()
+                });
 
                 statusMessage.textContent =
-                    "Your message has been saved successfully!";
+                    "Your message was sent successfully!";
+
                 statusMessage.style.color = "#45e08a";
 
                 form.reset();
 
-                console.log("Contact message saved:", contact);
-
             } catch (error) {
-                console.error("Contact form error:", error);
+
+                console.error("Contact submission error:", error);
 
                 statusMessage.textContent =
-                    "Could not save your message. Please try again.";
+                    error.code === "permission-denied"
+                        ? "Message could not be sent. Firebase permissions need to be checked."
+                        : "Message could not be sent. Please try again.";
+
                 statusMessage.style.color = "#ff7777";
+
+            } finally {
+
+                sendButton.disabled = false;
+                sendButton.innerHTML = originalButtonHTML;
+
             }
+
         });
     </script>
 

@@ -6,31 +6,21 @@
     <title>Sophie Portfolio</title>
 
     <style>
-       * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+       *
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        :root {
-            --primary: #22174C;
-            --secondary: #f5c518;
-            --white: #ffffff;
-            --text: #333333;
-            --muted: #777777;
-            --border: #dddddd;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #22174C;
+    min-height: 100vh;
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* HEADER */
-        header {
+/* HEADER */
+header {
             width: 100%;
             padding: 20px 5%;
             display: flex;
@@ -38,18 +28,18 @@
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
-            background: var(--primary);
+            background: #22174C;
         }
 
         .logo {
-            color: var(--white);
+            color: white;
             font-size: 30px;
             font-weight: bold;
             text-decoration: none;
         }
 
         .logo span {
-            color: var(--secondary);
+            color: #F5C518;
         }
 
         nav {
@@ -61,7 +51,7 @@
         }
 
         nav a {
-            color: var(--white);
+            color: white;
             text-decoration: none;
             font-size: 14px;
             padding: 10px;
@@ -71,56 +61,97 @@
 
         nav a:hover,
         nav a.active {
-            background: var(--secondary);
-            color: var(--primary);
+            background: #F5C518;
+            color: #22174C;
         }
 
-        .home {
-            background: #22174C;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 60px 8%;
-            min-height: 70vh;
-        }
+/* HOME */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8%;
+    min-height: 80vh;
+    gap: 30px;
+}
 
-        .home-text {
-            width: 55%;
-        }
+.home-text {
+    width: 55%;
+}
 
-        .home-text h1 {
-            color: white;
-            font-size: 40px;
-            margin-bottom: 20px;
-        }
+.home-text h1 {
+    color: white;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
 
-        .home-text h1 span {
-            color: rgb(250, 248, 245);
-            font-family: Arial, sans-serif;
-        }
+.home-text h1 span {
+    color: #F5C518;
+}
 
-        .home-text p {
-            color: white;
-            line-height: 1.6;
-            width: 679px;
-            max-width: 100%;
-            font-size: 19px;
-            font-family: Arial, sans-serif;
-            margin-bottom: 25px;
-        }
+.home-text p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
 
+.home-image {
+    width: 40%;
+    text-align: center;
+}
 
-        .home-image {
-            width: 40%;
+.home-image img {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #F5C518;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home-text,
+    .home-image {
+        width: 100%;
+    }
+
+    .home-text h1 {
+        font-size: 32px;
+    }
+
+    .home-image img {
+        width: 220px;
+        height: 220px;
+    }
+}
+ footer {
             text-align: center;
+            padding: 25px;
+            color: white;
+            background: #1A1239;
+            margin-top: 30px;
         }
 
-        .home-image img {
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            object-fit: cover;
+        footer span {
+            color: #F5C518;
         }
+
     </style>
 </head>
 
@@ -169,6 +200,10 @@
         </div>
 
     </section>
+    <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
+
 
 </body>
 </html>

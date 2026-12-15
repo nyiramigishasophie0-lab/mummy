@@ -2,196 +2,571 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sophie | Sign Up</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Sophie</title>
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #22174c;
-            padding: 20px;
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-        .signup-box {
-            width: 100%;
-            max-width: 400px;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-        }
+    body {
+      min-height: 100vh;
+      background: #22174C;
+      display: flex;
+      flex-direction: column;
+    }
 
-        h1 {
-            text-align: center;
-            color: #22174c;
-            margin-bottom: 10px;
-        }
+    header {
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: relative;
+    }
 
-        p {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #555;
-        }
+    .logo {
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+    }
 
-        label {
-            display: block;
-            margin: 14px 0 6px;
-        }
+    .logo span {
+      color: #f5c518;
+    }
 
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            background: #f5c400;
-            border: none;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
 
-        #message {
-            margin-top: 15px;
-            overflow-wrap: anywhere;
-        }
+    nav a:hover,
+    nav a.active {
+      background: #f5c518;
+      color: #22174C;
+    }
 
-        .links {
-            margin-top: 20px;
-            text-align: center;
-        }
+    .signup-section {
+      flex: 1;
+      min-height: 70vh;
+      padding: 45px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
-        a {
-            color: #22174c;
-            font-weight: bold;
-        }
-    </style>
+    .signup-container {
+      width: 100%;
+      max-width: 450px;
+      background: white;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+    }
+
+    .signup-container h2 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 28px;
+      color: #22174C;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #6c32a8;
+      box-shadow: 0 0 0 2px rgba(108, 50, 168, .1);
+    }
+
+    .password-box {
+      position: relative;
+    }
+
+    .password-box input {
+      padding-right: 65px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: #6c32a8;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .signup-btn,
+    .google-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .signup-btn {
+      background: #6c32a8;
+      color: white;
+      border: none;
+    }
+
+    .signup-btn:hover:not(:disabled) {
+      background: #51217f;
+    }
+
+    .signup-btn:disabled,
+    .google-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      background: #ddd;
+      flex: 1;
+    }
+
+    .google-btn {
+      background: white;
+      border: 1px solid #ddd;
+      color: #333;
+    }
+
+    .google-btn:hover:not(:disabled) {
+      background: #f7f4fa;
+    }
+
+    #message {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .login-link a {
+      color: #6c32a8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1050px) {
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        z-index: 10;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #22174C;
+        padding: 20px 7%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      nav a {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      .signup-container {
+        padding: 25px 20px;
+      }
+
+      .signup-container h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <div class="signup-box">
-        <h1>Create Account</h1>
-        <p>Sign up for your Sophie account</p>
+  <header>
+    <a href="./index.html" class="logo">
+      Sophie<span>.</span>
+    </a>
 
-        <form id="signupForm">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" required autocomplete="email">
+    <nav id="navLinks">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./service.html">Services</a>
+      <a href="./skill.html">Skills</a>
+      <a href="./education.html">Education</a>
+      <a href="./Project.html">Projects</a>
+      <a href="./Blog.html">Blog</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./Login.html">Login</a>
 
-            <label for="password">Password</label>
-            <input type="password" id="password"
-                   required minlength="6" autocomplete="new-password">
+    </nav>
+  </header>
 
-            <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword"
-                   required minlength="6" autocomplete="new-password">
+  <main class="signup-section">
+    <div class="signup-container">
 
-            <button type="submit" id="signupButton">SIGN UP</button>
-            <div id="message" role="status"></div>
-        </form>
+      <h2>Create Account</h2>
+      <p class="subtitle">Join us today and get started!</p>
 
-        <div class="links">
-            Already have an account?
-            <a href="./Login.html">Login</a>
+      <form id="signupForm">
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
         </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-box">
+            <input
+              type="password"
+              id="password"
+              placeholder="At least 6 characters"
+              minlength="6"
+              autocomplete="new-password"
+              required
+            >
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+            >Show</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-box">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm your password"
+              minlength="6"
+              autocomplete="new-password"
+              required
+            >
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmPassword"
+            >Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="signup-btn" id="signupBtn">
+          Create Account
+        </button>
+
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <button type="button" class="google-btn" id="googleSignup">
+        Continue with Google
+      </button>
+
+      <p class="login-link">
+        Already have an account?
+        <a href="./Login.html">Login</a>
+      </p>
+
     </div>
+  </main>
 
-    <script type="module">
-        import { initializeApp }
-            from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  <footer>
+    <p>© 2026 Sophie. All Rights Reserved.</p>
+  </footer>
 
-        import {
-            getAuth,
-            createUserWithEmailAndPassword
-        } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDo8Mx05x298OWpQaDUAjUvYR2Ye-ELcUs",
-            authDomain: "dashboard-35801.firebaseapp.com",
-            projectId: "dashboard-35801",
-            storageBucket: "dashboard-35801.firebasestorage.app",
-            messagingSenderId: "605136367808",
-            appId: "1:605136367808:web:fb1f5708c1ad8a3545bd25",
-            measurementId: "G-W2W8LZLQ68"
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile,
+    GoogleAuthProvider,
+    signInWithPopup
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+  console.log("SIGNUP MODULE STARTED");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAz11OV3cJv_PWBqKDVZuJ2hMd_at1kLV4",
+    authDomain: "project-4567f.firebaseapp.com",
+    projectId: "project-4567f",
+    storageBucket: "project-4567f.firebasestorage.app",
+    messagingSenderId: "836681219911",
+    appId: "1:836681219911:web:d47e7882e64184a1c75662",
+    measurementId: "G-QYCFMJQRWN"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+
+  const signupForm = document.getElementById("signupForm");
+  const signupBtn = document.getElementById("signupBtn");
+  const googleBtn = document.getElementById("googleSignup");
+  const message = document.getElementById("message");
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  function showMessage(text, success = false) {
+    if (message) {
+      message.textContent = text;
+      message.style.color = success ? "#15803d" : "#b91c1c";
+    } else {
+      alert(text);
+    }
+  }
+
+  // Navigation menu
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("show");
+      menuBtn.textContent = open ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  // Show / hide password
+  document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      if (!input) return;
+
+      input.type =
+        input.type === "password" ? "text" : "password";
+
+      button.textContent =
+        input.type === "password" ? "Show" : "Hide";
+    });
+  });
+
+  // Email and password signup
+  if (signupForm) {
+    signupForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const fullName =
+        document.getElementById("fullName")?.value.trim();
+      const email =
+        document.getElementById("email")?.value.trim();
+      const password =
+        document.getElementById("password")?.value;
+      const confirmPassword =
+        document.getElementById("confirmPassword")?.value;
+
+      if (!fullName || !email || !password || !confirmPassword) {
+        showMessage("Please fill in all fields.");
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage("Password must be at least 6 characters.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("Passwords do not match.");
+        return;
+      }
+
+      signupBtn.disabled = true;
+      signupBtn.textContent = "Creating account...";
+      showMessage("");
+
+      try {
+        const result = await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        await updateProfile(result.user, {
+          displayName: fullName
+        });
+
+        showMessage(
+          "Account created successfully! Redirecting to login...",
+          true
+        );
+
+        setTimeout(() => {
+          window.location.href = "./Login.html";
+        }, 1500);
+
+      } catch (error) {
+        console.error("Signup error:", error);
+
+        const errors = {
+          "auth/email-already-in-use":
+            "This email already has an account.",
+          "auth/invalid-email":
+            "Please enter a valid email address.",
+          "auth/weak-password":
+            "Use a password with at least 6 characters.",
+          "auth/operation-not-allowed":
+            "Enable Email/Password in Firebase Authentication.",
+          "auth/network-request-failed":
+            "Network error. Check your internet connection."
         };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        showMessage(
+          errors[error.code] ||
+          "Signup failed: " + (error.code || error.message)
+        );
 
-        const form = document.getElementById("signupForm");
-        const emailInput = document.getElementById("email");
-        const passwordInput = document.getElementById("password");
-        const confirmInput = document.getElementById("confirmPassword");
-        const button = document.getElementById("signupButton");
-        const message = document.getElementById("message");
+      } finally {
+        signupBtn.disabled = false;
+        signupBtn.textContent = "Create Account";
+      }
+    });
+  } else {
+    console.error("signupForm was not found.");
+  }
 
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault();
+  // Google signup
+  if (googleBtn) {
+    googleBtn.addEventListener("click", async () => {
+      googleBtn.disabled = true;
+      showMessage("");
 
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
-            const confirmPassword = confirmInput.value;
+      try {
+        await signInWithPopup(auth, googleProvider);
 
-            if (password !== confirmPassword) {
-                message.style.color = "red";
-                message.textContent = "Passwords do not match.";
-                return;
-            }
+        showMessage("Google sign-in successful!", true);
 
-            button.disabled = true;
-            button.textContent = "CREATING ACCOUNT...";
+        setTimeout(() => {
+          window.location.href = "./index.html";
+        }, 1000);
 
-            try {
-                await createUserWithEmailAndPassword(
-                    auth,
-                    email,
-                    password
-                );
+      } catch (error) {
+        console.error("Google signup error:", error);
 
-                message.style.color = "green";
-                message.textContent =
-                    "Account created successfully! Go to Login.";
+        showMessage(
+          "Google sign-in failed: " +
+          (error.code || error.message)
+        );
 
-                form.reset();
+      } finally {
+        googleBtn.disabled = false;
+      }
+    });
+  }
 
-            } catch (error) {
-                const messages = {
-                    "auth/email-already-in-use":
-                        "This email already has an account.",
-                    "auth/invalid-email":
-                        "Enter a valid email address.",
-                    "auth/weak-password":
-                        "Use a stronger password with at least 6 characters.",
-                    "auth/operation-not-allowed":
-                        "Enable Email/Password in Firebase Authentication.",
-                    "auth/network-request-failed":
-                        "Check your internet connection."
-                };
-
-                message.style.color = "red";
-                message.textContent =
-                    messages[error.code] ||
-                    "Sign up failed: " + error.code;
-
-            } finally {
-                button.disabled = false;
-                button.textContent = "SIGN UP";
-            }
-        });
-    </script>
-
+  console.log("Firebase initialized successfully.");
+</script>
 </body>
 </html>
+
+
+
+
+
+

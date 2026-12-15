@@ -1,38 +1,25 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills | Sophie</title>
 
-    <title>My Skills</title>
-
-    <!-- Font Awesome -->
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-    * {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary: #22174C;
-            --secondary: #f5c518;
-            --white: #ffffff;
-            --text: #333333;
-            --muted: #777777;
-            --border: #dddddd;
-        }
-
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--primary);
+            font-family: Arial, sans-serif;
+            background: #22174C;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         /* HEADER */
@@ -44,18 +31,17 @@
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
-            background: var(--primary);
+            background: #22174C;
         }
 
         .logo {
-            color: var(--white);
+            color: white;
             font-size: 30px;
             font-weight: bold;
-            text-decoration: none;
         }
 
         .logo span {
-            color: var(--secondary);
+            color: #F5C518;
         }
 
         nav {
@@ -67,7 +53,7 @@
         }
 
         nav a {
-            color: var(--white);
+            color: white;
             text-decoration: none;
             font-size: 14px;
             padding: 10px;
@@ -77,173 +63,223 @@
 
         nav a:hover,
         nav a.active {
-            background: var(--secondary);
-            color: var(--primary);
+            background: #F5C518;
+            color: #22174C;
         }
 
-
-        header h2 {
-           color: #ffffff;
-           margin: 0;
-}
-        
-
+        /* SKILLS SECTION */
         .skills {
-            text-align: center;
-            padding: 60px 20px;
+            max-width: 1150px;
+            margin: auto;
+            padding: 75px 25px;
         }
 
         .skills h1 {
             color: white;
-            font-size: 35px;
-            margin-bottom: 50px;
-        }
-
-        .skills h1 span {
-            color: yellow;
-        }
-
-    
-
-        .skill-container {
-            width: 600px;
-            margin: auto;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 50px;
-        }
-
-    
-
-        .card {
-            width: 150px;
             text-align: center;
-        }
-
-
-        .icon {
-            font-size: 55px;
-            color: white;
+            font-size: 40px;
             margin-bottom: 15px;
         }
 
-    
-
-        .card h2 {
-            color: white;
-            font-size: 20px;
+        .skills h1 span {
+            color: #F5C518;
         }
 
+        .description {
+            color: #cccccc;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 55px;
+        }
+
+        /* SKILL CARDS */
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: #4D4E4F;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+            border-radius: 15px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: #F5C518;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-icon {
+            width: 75px;
+            height: 75px;
+            background: rgba(245, 197, 24, 0.12);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 22px;
+        }
+
+        .skill-icon i {
+            color: #F5C518;
+            font-size: 38px;
+        }
+
+        .skill-card h2 {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: #cccccc;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            background: #1A1239;
+            margin-top: 30px;
+        }
+
+        footer span {
+            color: #F5C518;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .skills {
+                padding: 60px 20px;
+            }
+
+            .skills h1 {
+                font-size: 32px;
+            }
+
+            .skill-list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .skill-card {
+                padding: 25px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skill-list {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
-
 <body>
 
-
-
+    <!-- HEADER -->
     <header>
-
-        <div class="logo">
-            Sophie
-        </div>
+        <div class="logo">Sophie<span>.</span></div>
 
         <nav>
-           <a href="index.html">Home</a>
-             <a href="about.html">About</a>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
             <a href="service.html">Services</a>
-            <a href="skill.html">Skills</a>
+            <a href="skill.html" class="active">Skills</a>
             <a href="education.html">Education</a>
             <a href="Project.html">Projects</a>
             <a href="Blog.html">Blog</a>
             <a href="contact.html">Contact</a>
             <a href="Login.html">Login</a>
-        
         </nav>
-
     </header>
 
-
-
+    <!-- SKILLS -->
     <section class="skills">
 
-        <h1>
-            <span>My</span> Skills
-        </h1>
+        <h1><span>My</span> Skills</h1>
 
+        <p class="description">
+            Technologies and creative tools I use to build
+            modern, responsive and attractive digital experiences.
+        </p>
 
-        <div class="skill-container">
+        <div class="skill-list">
 
-
-
-            <div class="card">
-                <h2>HTML</h2>
-                <div class="icon">
+            <div class="skill-card">
+                <div class="skill-icon">
                     <i class="fa-brands fa-html5"></i>
                 </div>
-
-                
+                <h2>HTML</h2>
+                <p>Creating well-structured and meaningful web pages using HTML.</p>
             </div>
 
-
-    
-
-            <div class="card">
-                <h2>CSS</h2>
-                <div class="icon">
+            <div class="skill-card">
+                <div class="skill-icon">
                     <i class="fa-brands fa-css3-alt"></i>
                 </div>
-
-                
+                <h2>CSS</h2>
+                <p>Designing beautiful, responsive and modern website layouts.</p>
             </div>
 
-
-        
-
-            <div class="card">
-                 <h2>JavaScript</h2>
-                <div class="icon">
+            <div class="skill-card">
+                <div class="skill-icon">
                     <i class="fa-brands fa-js"></i>
                 </div>
-
-               
+                <h2>JavaScript</h2>
+                <p>Adding interactive features and dynamic functionality to websites.</p>
             </div>
 
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-react"></i>
+                </div>
+                <h2>React</h2>
+                <p>Building reusable components and interactive user interfaces.</p>
+            </div>
 
-            <div class="card">
-                <h2>Figma</h2>
-                <div class="icon">
+            <div class="skill-card">
+                <div class="skill-icon">
                     <i class="fa-brands fa-figma"></i>
                 </div>
-
-                
+                <h2>Figma</h2>
+                <p>Creating creative designs, prototypes and user interface concepts.</p>
             </div>
 
-
-            <div class="card">
-                <h2>GitHub</h2>
-                <div class="icon">
+            <div class="skill-card">
+                <div class="skill-icon">
                     <i class="fa-brands fa-github"></i>
                 </div>
-
-                
-            </div>
-
-
-            <!-- <div class="card">
-                <h2>React</h2>
-                <div class="icon">
-                    <i class="fa-brands fa-react"></i>
-                </div> -->
-
-                
+                <h2>GitHub</h2>
+                <p>Managing code, tracking projects and collaborating with developers.</p>
             </div>
 
         </div>
 
     </section>
 
-</body>
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
 
+</body>
 </html>
+```

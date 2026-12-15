@@ -2,316 +2,575 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sophie | My Projects</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <title>Sophie | My Projects</title>
 
-:root {
-    --primary: #22174C;
-    --secondary: #f5c518;
-    --white: #ffffff;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--primary);
-    min-height: 100vh;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #22174C;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-/* HEADER */
-header {
-    width: 100%;
-    padding: 20px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    background: var(--primary);
-}
+        /* HEADER */
+        header {
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: #22174C;
+        }
 
-.logo {
-    color: var(--white);
-    font-size: 30px;
-    font-weight: bold;
-    text-decoration: none;
-}
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+        }
 
-.logo span {
-    color: var(--secondary);
-}
+        .logo span {
+            color: #F5C518;
+        }
 
-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    flex-wrap: wrap;
-}
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
 
-nav a {
-    color: var(--white);
-    text-decoration: none;
-    font-size: 14px;
-    padding: 10px;
-    border-radius: 5px;
-    transition: 0.3s;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
 
-nav a:hover,
-nav a.active {
-    background: var(--secondary);
-    color: var(--primary);
-}
+        nav a:hover,
+        nav a.active {
+            background: #F5C518;
+            color: #22174C;
+        }
 
-/* PROJECTS */
-.project {
-    padding: 70px 5%;
-    text-align: center;
-}
+        /* PROJECT SECTION */
+        .project {
+            padding: 80px 5%;
+            text-align: center;
+            flex: 1;
+        }
 
-.project h1 {
-    color: white;
-    font-size: 36px;
-    margin-bottom: 15px;
-}
+        .project h1 {
+            color: white;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
 
-.project h1 span {
-    color: var(--secondary);
-}
+        .project h1 span {
+            color: #F5C518;
+        }
 
-.project-intro {
-    color: white;
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 40px;
-}
+        .project-intro {
+            color: #dddddd;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 45px;
+        }
 
-.project-container {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 30px;
-    flex-wrap: wrap;
-}
+        /* PROJECT CARDS */
+        .project-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
 
-.project-item {
-    width: 350px;
-    max-width: 100%;
-    background: #4D4E4F;
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    transition: transform 0.3s;
-}
+        .project-item {
+            width: 340px;
+            max-width: 100%;
+            background: #4D4E4F;
+            border: 1px solid rgba(245, 197, 24, 0.25);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            transition: 0.3s;
+        }
 
-.project-item:hover {
-    transform: translateY(-5px);
-}
+        .project-item:hover {
+            transform: translateY(-8px);
+            border-color: #F5C518;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
 
-.project-image {
-    width: 100%;
-    height: 210px;
-}
+        .project-image {
+            height: 190px;
+            background: #4D4E4F;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #F5C518;
+            font-size: 55px;
+        }
 
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+        .project-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
 
-.project-content {
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
+        .project-category {
+            color: #F5C518;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
 
-.project-content h2 {
-    color: var(--secondary);
-    font-size: 23px;
-    margin-bottom: 15px;
-}
+        .project-content h2 {
+            color: white;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
 
-.project-content p {
-    color: white;
-    font-size: 15px;
-    line-height: 1.7;
-    flex: 1;
-}
+        .project-content p {
+            color: #dddddd;
+            font-size: 15px;
+            line-height: 1.7;
+            flex: 1;
+        }
 
-.button-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-}
+        .technologies {
+            color: #F5C518;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
 
-.project-btn {
-    display: inline-block;
-    padding: 11px 16px;
-    background: var(--secondary);
-    color: var(--primary);
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    font-size: 14px;
-    text-align: center;
-    transition: 0.3s;
-}
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
 
-.project-btn:hover {
-    background: white;
-}
+        .project-btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #F5C518;
+            color: #22174C;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
 
-/* FOOTER */
-footer {
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 20px;
-}
+        .project-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
 
-@media (max-width: 600px) {
-    header {
-        justify-content: center;
-    }
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+            header {
+                justify-content: center;
+            }
 
-    nav {
-        justify-content: center;
-    }
+            nav {
+                justify-content: center;
+            }
+        }
 
-    .project {
-        padding: 40px 5%;
-    }
+        @media (max-width: 600px) {
+            .project {
+                padding: 50px 5%;
+            }
 
-    .project h1 {
-        font-size: 30px;
-    }
-}
-</style>
+            .project h1 {
+                font-size: 30px;
+            }
+
+            .project-intro {
+                font-size: 14px;
+            }
+
+            .project-item {
+                width: 100%;
+            }
+        }
+         footer {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            background: #1A1239;
+            margin-top: 30px;
+        }
+
+        footer span {
+            color: #F5C518;
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <a href="index.html" class="logo">Sophie<span>.</span></a>
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">Sophie<span>.</span></a>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="service.html">Services</a>
-        <a href="skill.html">Skills</a>
-        <a href="education.html">Education</a>
-        <a href="Project.html" class="active">Projects</a>
-        <a href="Blog.html">Blog</a>
-        <a href="contact.html">Contact</a>
-        <a href="Login.html">Login</a>
-    </nav>
-</header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Services</a>
+            <a href="skill.html">Skills</a>
+            <a href="education.html">Education</a>
+            <a href="Project.html" class="active">Projects</a>
+            <a href="Blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            <a href="Login.html">Login</a>
+        </nav>
+    </header>
 
-<section class="project" id="projectList">
+    <!-- MY PROJECTS -->
+    <section class="project" id="projectList">
 
-    <h1>My <span>Projects</span></h1>
+        <h1>My <span>Projects</span></h1>
 
-    <p class="project-intro">
-        Explore my coding projects and open the working applications.
-    </p>
+        <p class="project-intro">
+            Explore some of the projects I have developed using
+            different web development technologies.
+        </p>
 
-    <div class="project-container">
+        <div class="project-container">
 
-        <!-- CALCULATOR -->
-        <div class="project-item">
-            <div class="project-image">
-                <img src="./=.jpg" alt="Calculator App">
-            </div>
+            <!-- PROJECT 1 -->
+            <article class="project-item">
+                <div class="project-image">📺</div>
 
-            <div class="project-content">
-                <h2>Calculator App</h2>
+                <div class="project-content">
+                    <span class="project-category">React Development</span>
 
-                <p>
-                    A calculator application built using HTML,
-                    CSS, and JavaScript. It performs basic
-                    mathematical operations.
-                </p>
+                    <h2>Marquee TV Shows Catalog</h2>
 
-                <div class="button-group">
-                    <a href="https://clculatorproject.netlify.app"
-                       class="project-btn"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Live Project
-                    </a>
+                    <p>
+                        Developed a TV shows catalog using React.
+                        Integrated the TVMaze API and an AI chatbot
+                        to help users explore TV shows.
+                    </p>
+
+                    <div class="technologies">
+                        React | JavaScript | API | AI | CSS
+                    </div>
+
+                    <div class="button-group">
+                        <a href="https://github.com/nyiramigishasophie0-lab/react-project-1"
+                           class="project-btn" target="_blank">GitHub</a>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <!-- RESTAURANT WEBSITE -->
-        <div class="project-item">
-            <div class="project-image">
-                <img src="./PR.jpg" alt="Restaurant Website">
-            </div>
+            <!-- PROJECT 2 -->
+            <article class="project-item">
+                <div class="project-image">📚</div>
 
-            <div class="project-content">
-                <h2>Restaurant Website</h2>
+                <div class="project-content">
+                    <span class="project-category">React Development</span>
 
-                <p>
-                    A restaurant website designed to present
-                    food, menus, prices, and restaurant services.
-                </p>
+                    <h2>BookHub</h2>
 
-                <div class="button-group">
-                    <a href="https://projectcartlist.netlify.app"
-                       class="project-btn"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Live Project
-                    </a>
+                    <p>
+                        Created a book catalog website where users
+                        can explore books through a modern interface.
+                    </p>
+
+                    <div class="technologies">
+                        React | JavaScript | HTML | CSS
+                    </div>
+
+                    <div class="button-group">
+                        <a href="https://github.com/nyiramigishasophie0-lab/react-project-2"
+                           class="project-btn" target="_blank">GitHub</a>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <!-- STUDENT RESULTS -->
-        <div class="project-item">
-            <div class="project-image">
-                <img src="./active-states.jpg" alt="Student Results">
-            </div>
+            <!-- PROJECT 3 -->
+            <article class="project-item">
+                <div class="project-image">⚛️</div>
 
-            <div class="project-content">
-                <h2>Student Results</h2>
+                <div class="project-content">
+                    <span class="project-category">React Development</span>
 
-                <p>
-                    A student results website that presents
-                    marks and gives students a clear summary
-                    of their academic performance.
-                </p>
+                    <h2>My React Project</h2>
 
-                <div class="button-group">
-                    <a href="https://resultsummarypr.netlify.app"
-                       class="project-btn"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Live Project
-                    </a>
+                    <p>
+                        A practical React project developed to improve
+                        my frontend development and programming skills.
+                    </p>
+
+                    <div class="technologies">
+                        React | JavaScript | CSS
+                    </div>
+
+                    <div class="button-group">
+                        <a href="https://github.com/nyiramigishasophie0-lab/myreact"
+                           class="project-btn" target="_blank">GitHub</a>
+                    </div>
                 </div>
-            </div>
+            </article>
+
+            <!-- PROJECT 4 -->
+            <article class="project-item">
+                <div class="project-image">👩‍💻</div>
+
+                <div class="project-content">
+                    <span class="project-category">Web Development</span>
+
+                    <h2>Mummy Project</h2>
+
+                    <p>
+                        A web development project created to practice
+                        website design and frontend development.
+                    </p>
+
+                    <div class="technologies">
+                        HTML | CSS | JavaScript
+                    </div>
+
+                    <div class="button-group">
+                        <a href="https://github.com/nyiramigishasophie0-lab/mummy"
+                           class="project-btn" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 5 -->
+            <article class="project-item">
+                <div class="project-image">🛍️</div>
+
+                <div class="project-content">
+                    <span class="project-category">Web Development</span>
+
+                    <h2>Product Project</h2>
+
+                    <p>
+                        A product-focused website project developed
+                        to practice displaying products and creating
+                        user-friendly interfaces.
+                    </p>
+
+                    <div class="technologies">
+                        HTML | CSS | JavaScript
+                    </div>
+
+                    <div class="button-group">
+                        <a href="https://github.com/nyiramigishasophie0-lab/product"
+                           class="project-btn" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 6 -->
+            <article class="project-item">
+                <div class="project-image">📊</div>
+
+                <div class="project-content">
+                    <span class="project-category">Frontend Development</span>
+
+                    <h2>Results Summary Component</h2>
+
+                    <p>
+                        Developed a results summary interface to display
+                        performance information in a clear and organized way.
+                    </p>
+
+                    <div class="technologies">
+                        HTML | CSS | JavaScript
+                    </div>
+
+                    <div class="button-group">
+                        <a href="https://github.com/nyiramigishasophie0-lab/results-summary-component-main"
+                           class="project-btn" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
         </div>
+    </section>
 
-    </div>
-</section>
+   <footer>
+        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+    </footer>
 
-<footer>
-    <p>&copy; 2026 Sophie. All rights reserved.</p>
-</footer>
+    <!-- FIREBASE PROJECT SYNC -->
+    <script type="module">
+
+        import { initializeApp, getApps, getApp } from
+        "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+        import {
+            getAuth,
+            onAuthStateChanged
+        } from
+        "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from
+        "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAz11OV3cJv_PWBqKDVZuJ2hMd_at1kLV4",
+            authDomain: "project-4567f.firebaseapp.com",
+            projectId: "project-4567f",
+            storageBucket: "project-4567f.firebasestorage.app",
+            messagingSenderId: "836681219911",
+            appId: "1:836681219911:web:d47e7882e64184a1c75662",
+            measurementId: "G-QYCFMJQRWN"
+        };
+
+        const ADMIN_UID = "oDMgn0w1FPYIFRN9UUAv98rNpkg1";
+
+        const app = getApps().length
+            ? getApp()
+            : initializeApp(firebaseConfig);
+
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+
+        function createProjectId(title) {
+            return title
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+        }
+
+
+        async function saveProjectsToDashboard(user) {
+
+            const projectCards =
+                document.querySelectorAll(".project-item");
+
+            for (const card of projectCards) {
+
+                const title =
+                    card.querySelector("h2")?.textContent.trim();
+
+                const category =
+                    card.querySelector(".project-category")?.textContent.trim();
+
+                const description =
+                    card.querySelector(".project-content p")?.textContent.trim();
+
+                const technologies =
+                    card.querySelector(".technologies")?.textContent.trim();
+
+                const githubLink = [...card.querySelectorAll("a")]
+                    .find(link => link.href.includes("github.com"));
+
+                if (!title) continue;
+
+                const id = createProjectId(title);
+
+                const projectRef = doc(db, "projects", id);
+
+                // Banza urebe niba project isanzwe ibitse.
+                const existingProject = await getDoc(projectRef);
+
+                // Andika gusa project nshya itarabikwa.
+                if (!existingProject.exists()) {
+
+                    await setDoc(projectRef, {
+                        title: title,
+                        category: category || "General",
+                        description: description || "",
+                        technologies: technologies || "",
+                        link: githubLink?.href || "",
+                        image: "",
+                        createdBy: user.uid,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+
+                    console.log("Project nshya yabitswe:", title);
+                }
+            }
+
+            console.log("Project synchronization completed.");
+        }
+
+
+        onAuthStateChanged(auth, async (user) => {
+
+            if (!user || user.uid !== ADMIN_UID) {
+                console.log("Injira nka admin kugira ngo projects zibikwe.");
+                return;
+            }
+
+            try {
+
+                await saveProjectsToDashboard(user);
+
+                // Gukurikirana projects nshya zongewe kuri page.
+                const container =
+                    document.querySelector(".project-container");
+
+                if (container) {
+
+                    let timeout;
+
+                    const observer = new MutationObserver(() => {
+
+                        clearTimeout(timeout);
+
+                        timeout = setTimeout(() => {
+                            saveProjectsToDashboard(user)
+                                .catch(error => console.error(error));
+                        }, 500);
+
+                    });
+
+                    observer.observe(container, {
+                        childList: true,
+                        subtree: true
+                    });
+                }
+
+            } catch (error) {
+                console.error("Project sync error:", error);
+            }
+        });
+
+    </script>
 
 </body>
 </html>
