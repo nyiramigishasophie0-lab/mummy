@@ -669,7 +669,11 @@
         </button>
 
         <div class="admin-profile">
-          
+          <div class="avatar" id="adminAvatar">S</div>
+          <div>
+            <h4 id="adminName">Sophie</h4>
+            <p id="adminEmail">Administrator</p>
+          </div>
         </div>
       </div>
     </header>
@@ -774,7 +778,7 @@
           <div class="profile-box">
             <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
             <div>
-              <h2>Sophie Uwera</h2>
+              <h2 id="profileDisplayName">Sophie Uwera</h2>
               <p style="color:var(--muted);margin-top:7px">Administrator</p>
             </div>
           </div>
@@ -790,7 +794,7 @@
               <div class="form-group">
                 <label for="profileEmail">Email Address</label>
                 <input id="profileEmail" name="email" type="email"
-                  placeholder="Enter your email">
+                  placeholder="Enter your email" readonly>
               </div>
 
               <div class="form-group">
@@ -839,7 +843,11 @@
                   placeholder="Enter blog title" required>
               </div>
 
-              
+              <div class="form-group">
+                <label for="blogCategory">Category</label>
+                <input id="blogCategory" name="category"
+                  placeholder="e.g. Technology" required>
+              </div>
 
               <div class="form-group full">
                 <label for="blogImage">Blog Image</label>
@@ -905,7 +913,11 @@
                   placeholder="Enter post title" required>
               </div>
 
-            
+              <div class="form-group">
+                <label for="postCategory">Category</label>
+                <input id="postCategory" name="category"
+                  placeholder="e.g. Technology" required>
+              </div>
 
               <div class="form-group full">
                 <label for="postImage">Post Image</label>
@@ -971,14 +983,22 @@
                   placeholder="Enter project name" required>
               </div>
 
-              
-
-            
+              <div class="form-group">
+                <label for="projectCategory">Category</label>
+                <input id="projectCategory" name="category"
+                  placeholder="e.g. Web Development" required>
+              </div>
 
               <div class="form-group">
                 <label for="projectImage">Project Image</label>
                 <input id="projectImage" name="image" type="file"
                   accept="image/*">
+              </div>
+
+              <div class="form-group">
+                <label for="projectLink">Project Link</label>
+                <input id="projectLink" name="link" type="url"
+                  placeholder="https://example.com">
               </div>
 
               <div class="form-group full">
@@ -1088,7 +1108,7 @@
     </div>
   </main>
 
-  <!-- Firebase JavaScript will be connected here -->
+  <!-- Dashboard Firebase module -->
   <script type="module" src="./dashboard.js"></script>
 
 

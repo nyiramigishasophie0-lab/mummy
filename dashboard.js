@@ -14,7 +14,6 @@ import {
   doc,
   addDoc,
   getDoc,
-  getDocs,
   updateDoc,
   deleteDoc,
   onSnapshot,
@@ -105,26 +104,26 @@ function getErrorMessage(error) {
 
   const messages = {
     "permission-denied":
-      "Permission denied. Reba Firestore Security Rules.",
+      "Permission denied. Check your Firestore Security Rules.",
 
     "storage/unauthorized":
-      "Nta burenganzira bwo kohereza ifoto. Reba Storage Rules.",
+      "You are not allowed to upload images. Check your Storage Rules.",
 
     "auth/unauthorized-domain":
-      "Ongeraho domain muri Firebase Authentication > Settings > Authorized domains.",
+      "Add this domain in Firebase Authentication > Settings > Authorized domains.",
 
     "auth/invalid-api-key":
-      "Firebase API key si yo.",
+      "The Firebase API key is invalid.",
 
     "auth/network-request-failed":
-      "Internet connection yanze. Ongera ugerageze.",
+      "Network error. Check your internet connection and try again.",
 
     "unavailable":
-      "Firebase ntiboneka ubu. Ongera ugerageze."
+      "Firebase is temporarily unavailable. Try again."
   };
 
   return messages[error.code] || error.message ||
-    "Habaye ikibazo. Reba browser Console.";
+    "Something went wrong. Check the browser console.";
 }
 
 function safeExternalURL(value) {
@@ -132,6 +131,18 @@ function safeExternalURL(value) {
     const url = new URL(value);
 
     return ["https:", "http:"].includes(url.protocol)
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+}
+
+function safePreviewURL(value) {
+  try {
+    const url = new URL(value);
+
+    return ["https:", "http:", "blob:"].includes(url.protocol)
       ? url.href
       : "";
   } catch {
@@ -215,7 +226,7 @@ function renderImageHTML(imageURL, title = "Image") {
   const url = safeExternalURL(imageURL || "");
 
   if (!url) {
-    return '<div class="image-placeholder">Nta foto</div>';
+    return '<div class="image-placeholder">No image</div>';
   }
 
   return `
@@ -288,7 +299,7 @@ function showFormImagePreview(type, imageURL = "") {
     input.insertAdjacentElement("afterend", wrap);
   }
 
-  const url = safeExternalURL(imageURL);
+  const url = safePreviewURL(imageURL);
 
   if (!url) {
     wrap.innerHTML = "";
@@ -296,9 +307,14 @@ function showFormImagePreview(type, imageURL = "") {
   }
 
   wrap.innerHTML = `
-    ${renderImageHTML(url, "Image preview")}
+    <img
+      src="${escapeHTML(url)}"
+      alt="Image preview"
+      class="image-preview"
+      loading="lazy"
+    >
     <span class="image-preview-label">
-      Ifoto wahisemo cyangwa ifoto isanzwe
+      Selected or current image
     </span>
   `;
 
@@ -310,7 +326,7 @@ function showFormImagePreview(type, imageURL = "") {
 
     img.addEventListener("error", () => {
       wrap.innerHTML =
-        '<div class="image-placeholder">Ifoto ntiyafungutse</div>';
+        '<div class="image-placeholder">Image could not be loaded</div>';
     }, { once: true });
   }
 }
@@ -323,11 +339,11 @@ async function uploadImage(file, folder, oldURL = "") {
   if (!file) return oldURL;
 
   if (!file.type.startsWith("image/")) {
-    throw new Error("Hitamo ifoto gusa.");
+    throw new Error("Choose an image file.");
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Ifoto ntigomba kurenza 5 MB.");
+    throw new Error("The image must be 5 MB or smaller.");
   }
 
   const safeName = file.name.replace(
@@ -350,126 +366,7 @@ async function uploadImage(file, folder, oldURL = "") {
 async function deleteOldImage(url) {
   if (!url) return;
 
-  try {
-    await deleteObject(ref(storage, url));
-  } catch (error) {
-    console.warn("Could not delete old image:", error);
-  }
-}
-
-// ==========================================
-// 6. IMPORT PORTFOLIO PROJECTS
-// ==========================================
-
-async function importPortfolioProjects() {
-  if (!currentUser || currentUser.uid !== ADMIN_UID) {
-    return;
-  }
-
-  const portfolioProjects = [
-    {
-      id: "marquee-tv-shows-catalog",
-      title: "Marquee TV Shows Catalog",
-      category: "React Development",
-      description:
-        "A TV shows catalog built with React and an AI chatbot.",
-      link:
-        "https://github.com/nyiramigishasophie0-lab/react-project-1"
-    },
-
-    {
-      id: "bookhub",
-      title: "BookHub",
-      category: "React Development",
-      description:
-        "A book management application built with React.",
-      link:
-        "https://github.com/nyiramigishasophie0-lab/react-project-2"
-    },
-
-    {
-      id: "my-react-project",
-      title: "My React Project",
-      category: "React Development",
-      description:
-        "A React development project.",
-      link:
-        "https://github.com/nyiramigishasophie0-lab/myreact"
-    },
-
-    {
-      id: "mummy-project",
-      title: "Mummy Project",
-      category: "Web Development",
-      description:
-        "A web development project.",
-      link:
-        "https://github.com/nyiramigishasophie0-lab/mummy"
-    },
-
-    {
-      id: "product-project",
-      title: "Product Project",
-      category: "Web Development",
-      description:
-        "A product website project.",
-      link:
-        "https://github.com/nyiramigishasophie0-lab/product"
-    },
-
-    {
-      id: "results-summary-component",
-      title: "Results Summary Component",
-      category: "Frontend Development",
-      description:
-        "A frontend results summary component.",
-      link:
-        "https://github.com/nyiramigishasophie0-lab/results-summary-component-main"
-    }
-  ];
-
-  const snapshot = await getDocs(
-    collection(db, "projects")
-  );
-
-  const existingProjects = snapshot.docs.map((item) => ({
-    id: item.id,
-    ...item.data()
-  }));
-
-  for (const project of portfolioProjects) {
-    const alreadyExists = existingProjects.some((item) => {
-      const sameTitle =
-        (item.title || "").trim().toLowerCase() ===
-        project.title.trim().toLowerCase();
-
-      const sameLink =
-        (item.link || "").trim().toLowerCase() ===
-        project.link.trim().toLowerCase();
-
-      return sameTitle || sameLink;
-    });
-
-    if (alreadyExists) continue;
-
-    await setDoc(
-      doc(db, "projects", project.id),
-      {
-        title: project.title,
-        category: project.category,
-        description: project.description,
-        link: project.link,
-        image: "",
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-        createdBy: currentUser.uid
-      }
-    );
-
-    existingProjects.push(project);
-  }
-
-  console.log("Portfolio projects imported successfully.");
+  await deleteObject(ref(storage, url));
 }
 
 // ==========================================
@@ -590,10 +487,28 @@ async function initializeDashboard(user) {
 
   await loadProfile();
 
-  // Import the existing portfolio projects first.
-  await importPortfolioProjects();
+  if ($("adminName")) {
+    $("adminName").textContent =
+      $("profileName")?.value || user.displayName || "Administrator";
+  }
 
-  // Then start the real-time listeners.
+  if ($("adminEmail")) {
+    $("adminEmail").textContent = user.email || "";
+  }
+
+  if ($("adminAvatar")) {
+    $("adminAvatar").textContent =
+      ($("profileName")?.value || user.displayName || "S")
+        .trim()
+        .charAt(0)
+        .toUpperCase();
+  }
+
+  if ($("profileDisplayName")) {
+    $("profileDisplayName").textContent =
+      $("profileName")?.value || user.displayName || "Sophie Uwera";
+  }
+
   startCollectionListeners();
 }
 
@@ -621,9 +536,7 @@ onAuthStateChanged(auth, async (user) => {
 
     stopListeners();
 
-    alert(
-      "Iyi konti ntiyemerewe gufungura Admin Dashboard."
-    );
+    alert("This account is not authorized to access the admin dashboard.");
 
     try {
       await signOut(auth);
@@ -654,7 +567,7 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 $("logoutBtn")?.addEventListener("click", async () => {
-  if (!confirm("Urashaka gusohoka muri dashboard?")) {
+  if (!confirm("Are you sure you want to log out?")) {
     return;
   }
 
@@ -674,7 +587,7 @@ $("resetPasswordBtn")?.addEventListener("click", async () => {
   const email = auth.currentUser?.email;
 
   if (!email) {
-    showMessage("Nta email ibonetse kuri konti yawe.");
+    showMessage("No email address is associated with this account.");
     return;
   }
 
@@ -682,7 +595,7 @@ $("resetPasswordBtn")?.addEventListener("click", async () => {
     await sendPasswordResetEmail(auth, email);
 
     showMessage(
-      "Password reset email yoherejwe kuri " + email
+      "Password reset email sent to " + email
     );
   } catch (error) {
     showMessage(getErrorMessage(error));
@@ -784,7 +697,7 @@ function attachImageFallbacks(container) {
       const placeholder = document.createElement("div");
 
       placeholder.className = "image-placeholder";
-      placeholder.textContent = "Ifoto ntiyafungutse";
+      placeholder.textContent = "Image could not be loaded";
 
       img.replaceWith(placeholder);
     }, { once: true });
@@ -801,7 +714,7 @@ function renderContentTable(type) {
   if (!items.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="4">Nta ${type} ziraboneka.</td>
+        <td colspan="4">No ${type} available.</td>
       </tr>
     `;
     return;
@@ -847,7 +760,7 @@ function renderProjectsTable() {
   if (!records.projects.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="4">Nta projects ziraboneka.</td>
+        <td colspan="4">No projects available.</td>
       </tr>
     `;
     return;
@@ -907,7 +820,7 @@ function renderMessagesTable() {
   if (!records.messages.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="6">Nta butumwa buraboneka.</td>
+        <td colspan="6">No contact messages available.</td>
       </tr>
     `;
     return;
@@ -986,7 +899,7 @@ function renderRecentActivity() {
     container.innerHTML = `
       <i class="fa-solid fa-chart-line"></i>
       <p>
-        Nta bikorwa bihari. Ongeraho blog, post cyangwa project.
+        No recent activity. Add a blog, post, or project to get started.
       </p>
     `;
     return;
@@ -1009,11 +922,24 @@ function renderRecentActivity() {
 // 13. IMAGE INPUT PREVIEWS
 // ==========================================
 
+const activePreviewURLs = new Map();
+
+function revokeFormPreview(type) {
+  const url = activePreviewURLs.get(type);
+
+  if (!url) return;
+
+  URL.revokeObjectURL(url);
+  activePreviewURLs.delete(type);
+}
+
 Object.entries(formSettings).forEach(([type, config]) => {
   $(config.image)?.addEventListener("change", (event) => {
     const file = event.target.files?.[0];
 
     if (!file) {
+      revokeFormPreview(type);
+
       const id = $(config.id)?.value;
 
       const item = records[type].find(
@@ -1025,24 +951,29 @@ Object.entries(formSettings).forEach(([type, config]) => {
     }
 
     if (!file.type.startsWith("image/")) {
-      showMessage("Hitamo ifoto gusa.");
+      showMessage("Choose an image file.");
 
       event.target.value = "";
+      revokeFormPreview(type);
 
       showFormImagePreview(type, "");
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      showMessage("Ifoto ntigomba kurenza 5 MB.");
+      showMessage("The image must be 5 MB or smaller.");
 
       event.target.value = "";
+      revokeFormPreview(type);
 
       showFormImagePreview(type, "");
       return;
     }
 
+    revokeFormPreview(type);
+
     const localURL = URL.createObjectURL(file);
+    activePreviewURLs.set(type, localURL);
 
     showFormImagePreview(type, localURL);
 
@@ -1050,10 +981,37 @@ Object.entries(formSettings).forEach(([type, config]) => {
       ?.querySelector("img");
 
     if (preview) {
-      preview.addEventListener("load", () => {
-        URL.revokeObjectURL(localURL);
-      }, { once: true });
+      const releasePreview = () => {
+        if (activePreviewURLs.get(type) === localURL) {
+          revokeFormPreview(type);
+        }
+      };
+
+      preview.addEventListener("load", releasePreview, { once: true });
+      preview.addEventListener("error", releasePreview, { once: true });
     }
+  });
+
+  $(config.form)?.addEventListener("reset", () => {
+    window.setTimeout(() => {
+      revokeFormPreview(type);
+      showFormImagePreview(type, "");
+
+      if ($(config.id)) {
+        $(config.id).value = "";
+      }
+
+      const label = {
+        blogs: "Blog",
+        posts: "Post",
+        projects: "Project"
+      }[type];
+
+      if ($(config.button)) {
+        $(config.button).innerHTML =
+          `<i class="fa-solid fa-plus"></i> Save ${label}`;
+      }
+    }, 0);
   });
 });
 
@@ -1098,7 +1056,7 @@ async function saveContent(type, event) {
   event.preventDefault();
 
   if (!currentUser || currentUser.uid !== ADMIN_UID) {
-    showMessage("Banza winjire nka admin.");
+    showMessage("Sign in with the administrator account first.");
     return;
   }
 
@@ -1108,7 +1066,7 @@ async function saveContent(type, event) {
 
   if (!button || !$(config.form)) {
     showMessage(
-      "Form cyangwa submit button ntibibonetse muri HTML."
+      "The form or its submit button could not be found in the page."
     );
     return;
   }
@@ -1117,12 +1075,12 @@ async function saveContent(type, event) {
 
   const id = $(config.id).value.trim();
   const title = $(config.title).value.trim();
-  const category = $(config.category).value.trim();
+  const category = $(config.category).value.trim() || "General";
   const content = $(config.content).value.trim();
   const file = $(config.image).files?.[0];
 
   if (!title || !content) {
-    showMessage("Uzuza title na content.");
+    showMessage("Enter both a title and content.");
     return;
   }
 
@@ -1138,7 +1096,7 @@ async function saveContent(type, event) {
 
       if (!existing) {
         throw new Error(
-          "Iyi record ntiyongeye kuboneka. Refresh page."
+          "This record is no longer available. Refresh the page."
         );
       }
 
@@ -1164,7 +1122,7 @@ async function saveContent(type, event) {
 
       if (link && !safeExternalURL(link)) {
         throw new Error(
-          "Project link igomba gutangirwa na http:// cyangwa https://."
+          "Project links must start with http:// or https://."
         );
       }
 
@@ -1177,18 +1135,29 @@ async function saveContent(type, event) {
 
       await addDoc(collection(db, type), data);
 
-      showMessage(`${type} yongewemo neza!`);
+      showMessage(`${type.slice(0, -1)} added successfully.`);
     } else {
       await updateDoc(
         doc(db, type, id),
         data
       );
 
+      let cleanupWarning = "";
+
       if (file && oldData.image) {
-        await deleteOldImage(oldData.image);
+        try {
+          await deleteOldImage(oldData.image);
+        } catch (error) {
+          console.error("Could not remove the replaced image:", error);
+          cleanupWarning =
+            "The record was updated, but its previous image could not be removed from Storage.";
+        }
       }
 
-      showMessage(`${type} yahinduwe neza!`);
+      showMessage(
+        cleanupWarning ||
+        `${type.slice(0, -1)} updated successfully.`
+      );
     }
 
     resetContentForm(type);
@@ -1280,7 +1249,7 @@ function editContent(type, id) {
 
 async function deleteRecord(type, id) {
   if (!currentUser || currentUser.uid !== ADMIN_UID) {
-    showMessage("Nta burenganzira bwo gusiba.");
+    showMessage("You are not allowed to delete records.");
     return;
   }
 
@@ -1295,7 +1264,7 @@ async function deleteRecord(type, id) {
 
   if (!item) return;
 
-  if (!confirm("Uremeza ko ushaka gusiba iyi record?")) {
+  if (!confirm("Are you sure you want to delete this record?")) {
     return;
   }
 
@@ -1305,10 +1274,19 @@ async function deleteRecord(type, id) {
     );
 
     if (type !== "messages" && item.image) {
-      await deleteOldImage(item.image);
+      try {
+        await deleteOldImage(item.image);
+      } catch (error) {
+        console.error("Record deleted, but image cleanup failed:", error);
+        showMessage(
+          "The record was deleted, but its image could not be removed from Storage: " +
+          getErrorMessage(error)
+        );
+        return;
+      }
     }
 
-    showMessage("Byasibwe neza.");
+    showMessage("Record deleted successfully.");
 
   } catch (error) {
     showMessage(getErrorMessage(error));
@@ -1344,7 +1322,7 @@ document.addEventListener("click", async (event) => {
 
   if (statusButton) {
     if (!currentUser || currentUser.uid !== ADMIN_UID) {
-      showMessage("Nta burenganzira bwo guhindura status.");
+      showMessage("You are not allowed to change message status.");
       return;
     }
 
@@ -1361,7 +1339,7 @@ document.addEventListener("click", async (event) => {
         }
       );
 
-      showMessage("Message status yahinduwe.");
+      showMessage("Message status updated.");
 
     } catch (error) {
       showMessage(getErrorMessage(error));
@@ -1420,7 +1398,7 @@ $("profileForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!currentUser || currentUser.uid !== ADMIN_UID) {
-    showMessage("Banza winjire nka admin.");
+    showMessage("Sign in with the administrator account first.");
     return;
   }
 
@@ -1449,7 +1427,20 @@ $("profileForm")?.addEventListener("submit", async (event) => {
       { merge: true }
     );
 
-    showMessage("Profile yabitswe neza.");
+    if ($("adminName")) {
+      $("adminName").textContent = data.name || "Administrator";
+    }
+
+    if ($("adminAvatar")) {
+      $("adminAvatar").textContent =
+        (data.name || "S").trim().charAt(0).toUpperCase();
+    }
+
+    if ($("profileDisplayName")) {
+      $("profileDisplayName").textContent = data.name || "Sophie Uwera";
+    }
+
+    showMessage("Profile saved successfully.");
 
   } catch (error) {
     showMessage(getErrorMessage(error));

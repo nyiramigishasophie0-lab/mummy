@@ -232,7 +232,7 @@
             <a href="service.html">Services</a>
             <a href="skill.html">Skills</a>
             <a href="education.html">Education</a>
-            <a href="Project.html">Projects</a>
+            <a href="project.html">Projects</a>
             <a href="Blog.html" class="active">Blog</a>
             <a href="contact.html">Contact</a>
             <a href="Login.html">Login</a>
@@ -265,23 +265,14 @@
     <script type="module">
 
         import { initializeApp } from
-            "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
-        import {
-            getAuth,
-            onAuthStateChanged
-        } from
-            "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+            "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
         import {
             getFirestore,
             collection,
-            getDocs,
-            doc,
-            setDoc,
-            serverTimestamp
+            getDocs
         } from
-            "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+            "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 
         // FIREBASE CONFIGURATION
@@ -304,12 +295,7 @@
         };
 
 
-        const ADMIN_UID = "oDMgn0w1FPYIFRN9UUAv98rNpkg1";
-
-
         const app = initializeApp(firebaseConfig);
-
-        const auth = getAuth(app);
 
         const db = getFirestore(app);
 
@@ -560,44 +546,6 @@ My goal is to combine my software development skills with new technologies to cr
         displayBlogs(myBlogs);
 
 
-        // SAVE FOUR BLOGS TO FIRESTORE
-        async function saveMyBlogs(user) {
-
-            if (!user || user.uid !== ADMIN_UID) {
-
-                return;
-
-            }
-
-            const saveTasks = myBlogs.map(blog => {
-
-                const blogRef = doc(db, "blogs", blog.id);
-
-                return setDoc(blogRef, {
-
-                    title: blog.title,
-
-                    category: blog.category,
-
-                    content: blog.content,
-
-                    image: blog.image,
-
-                    createdBy: user.uid,
-
-                    updatedAt: serverTimestamp()
-
-                }, { merge: true });
-
-            });
-
-            await Promise.all(saveTasks);
-
-            console.log("All four blogs saved successfully.");
-
-        }
-
-
         // LOAD BLOGS FROM FIRESTORE
         async function loadBlogs() {
 
@@ -616,40 +564,11 @@ My goal is to combine my software development skills with new technologies to cr
                 }));
 
 
-                // COMBINE LOCAL AND FIREBASE BLOGS
-                const allBlogs = new Map();
-
-                myBlogs.forEach(blog => {
-
-                    allBlogs.set(blog.id, blog);
-
-                });
-
-                firebaseBlogs.forEach(blog => {
-
-                    const existingBlog = allBlogs.get(blog.id) || {};
-
-                    allBlogs.set(blog.id, {
-
-                        ...existingBlog,
-
-                        ...blog,
-
-                        image: blog.image || blog.imageUrl || existingBlog.image || ""
-
-                    });
-
-                });
-
-
-                const blogs = Array.from(allBlogs.values());
-
-                // DISPLAY BLOGS
-                displayBlogs(blogs);
+                displayBlogs(firebaseBlogs);
 
                 console.log(
                     "Total blogs displayed:",
-                    blogs.length
+                    firebaseBlogs.length
                 );
 
 
@@ -657,41 +576,15 @@ My goal is to combine my software development skills with new technologies to cr
 
                 console.error("Error loading blogs:", error);
 
-                // LOCAL BLOGS REMAIN VISIBLE
-                console.log("Showing local blogs instead.");
+                displayBlogs(myBlogs);
+                console.log("Showing local blogs because Firestore could not be reached.");
 
             }
 
         }
 
 
-        // AUTHENTICATION
-        onAuthStateChanged(auth, async user => {
-
-            // SHOW AVAILABLE BLOGS FIRST
-            loadBlogs();
-
-            // ADMIN SAVES BLOGS IN THE BACKGROUND
-            if (user && user.uid === ADMIN_UID) {
-
-                try {
-
-                    await saveMyBlogs(user);
-
-                    await loadBlogs();
-
-                } catch (error) {
-
-                    console.error(
-                        "Error saving blogs:",
-                        error
-                    );
-
-                }
-
-            }
-
-        });
+        loadBlogs();
 
     </script>
 

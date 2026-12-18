@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +27,6 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 15px;
-      position: relative;
     }
 
     .logo {
@@ -38,7 +36,7 @@
       text-decoration: none;
     }
 
-    .logo span {
+    .logo span, footer span {
       color: #f5c518;
     }
 
@@ -56,8 +54,7 @@
       border-radius: 6px;
     }
 
-    nav a:hover,
-    nav a.active {
+    nav a:hover {
       background: #f5c518;
       color: #22174C;
     }
@@ -75,12 +72,12 @@
       max-width: 420px;
       padding: 35px;
       border-radius: 18px;
-      background: rgba(255,255,255,.97);
+      background: white;
       color: #1e293b;
       box-shadow: 0 20px 60px rgba(0,0,0,.25);
     }
 
-    .login-box h1 {
+    h1 {
       text-align: center;
       font-size: 30px;
       margin-bottom: 10px;
@@ -140,7 +137,6 @@
 
     .forgot-row {
       text-align: right;
-      margin-top: -5px;
       margin-bottom: 20px;
     }
 
@@ -228,19 +224,22 @@
     }
 
     footer {
+      color: white;
       text-align: center;
-      padding: 18px;
-      color: #dbeafe;
+      padding: 25px;
+      margin-top: auto;
+      background: #1B123D;
+      width: 100%;
       font-size: 13px;
     }
 
     @media (max-width: 500px) {
-      nav {
-        padding: 18px;
+      header {
+        justify-content: center;
       }
 
-      nav ul {
-        gap: 12px;
+      nav {
+        justify-content: center;
       }
 
       nav a {
@@ -251,24 +250,12 @@
         padding: 25px 20px;
       }
     }
-    footer {
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: auto;
-    background: #1B123D;
-    width: 100%;
-}
-
-        footer span {
-            color: #F5C518;
-        }
   </style>
 </head>
 
 <body>
 
- <header>
+  <header>
     <a href="./index.html" class="logo">
       Sophie<span>.</span>
     </a>
@@ -279,7 +266,7 @@
       <a href="./service.html">Services</a>
       <a href="./skill.html">Skills</a>
       <a href="./education.html">Education</a>
-      <a href="./Project.html">Projects</a>
+      <a href="./project.html">Projects</a>
       <a href="./Blog.html">Blog</a>
       <a href="./contact.html">Contact</a>
       <a href="./Login.html">Login</a>
@@ -288,34 +275,44 @@
 
   <main>
     <section class="login-box">
+
       <h1>Welcome Back!</h1>
-      <p class="subtitle">Login to continue to your portfolio.</p>
+      <p class="subtitle">
+        Login to continue to your portfolio.
+      </p>
 
       <div id="message" role="status" aria-live="polite"></div>
 
-      <form id="loginForm">
+      <form id="loginForm" autocomplete="off">
+
         <div class="field">
           <label for="email">Email Address</label>
           <input
             type="email"
             id="email"
+            name="login-email"
             placeholder="Enter your email"
-            autocomplete="email"
+            autocomplete="off"
             required
           >
         </div>
 
         <div class="field">
           <label for="password">Password</label>
+
           <div class="password-wrap">
             <input
               type="password"
               id="password"
+              name="login-password"
               placeholder="Enter your password"
-              autocomplete="current-password"
+              autocomplete="new-password"
               required
             >
-            <button type="button" id="togglePassword">Show</button>
+
+            <button type="button" id="togglePassword">
+              Show
+            </button>
           </div>
         </div>
 
@@ -328,6 +325,7 @@
         <button type="submit" id="loginButton" class="btn login-btn">
           LOGIN
         </button>
+
       </form>
 
       <div class="divider">OR</div>
@@ -338,152 +336,161 @@
 
       <p class="signup-text">
         Don't have an account?
-        <a href="signup.html">Sign Up</a>
+        <a href="./signup.html">Sign Up</a>
       </p>
+
     </section>
   </main>
 
- <footer>
-        <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
-    </footer>
+  <footer>
+    <p>© 2026 <span>Sophie</span>. All Rights Reserved.</p>
+  </footer>
 
-<script type="module">
-  import { initializeApp } from
-    "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  <script type="module">
 
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    sendPasswordResetEmail,
-    GoogleAuthProvider,
-    signInWithPopup,
-    onAuthStateChanged
-  } from
-    "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-  console.log("LOGIN MODULE STARTED");
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      GoogleAuthProvider,
+      signInWithPopup,
+      setPersistence,
+      browserSessionPersistence
+    } from
+      "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-  // Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyAz11OV3cJv_PWBqKDVZuJ2hMd_at1kLV4",
-    authDomain: "project-4567f.firebaseapp.com",
-    projectId: "project-4567f",
-    storageBucket: "project-4567f.firebasestorage.app",
-    messagingSenderId: "836681219911",
-    appId: "1:836681219911:web:d47e7882e64184a1c75662",
-    measurementId: "G-QYCFMJQRWN"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const googleProvider = new GoogleAuthProvider();
-
-  const form = document.getElementById("loginForm");
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
-  const loginButton = document.getElementById("loginButton");
-  const googleButton = document.getElementById("googleLogin");
-  const forgotButton = document.getElementById("forgotPassword");
-  const toggleButton = document.getElementById("togglePassword");
-  const message = document.getElementById("message");
-
-  // Display messages
-  function showMessage(text, success = false) {
-    if (!message) {
-      alert(text);
-      return;
-    }
-
-    message.style.display = "block";
-    message.textContent = text;
-    message.style.background = success ? "#dcfce7" : "#fee2e2";
-    message.style.color = success ? "#166534" : "#991b1b";
-  }
-
-  // Friendly Firebase errors
-  function friendlyError(error) {
-    const errors = {
-      "auth/invalid-email":
-        "Please enter a valid email address.",
-      "auth/invalid-credential":
-        "Incorrect email or password.",
-      "auth/user-not-found":
-        "No account found with this email.",
-      "auth/wrong-password":
-        "Incorrect password.",
-      "auth/too-many-requests":
-        "Too many attempts. Please try again later.",
-      "auth/network-request-failed":
-        "Network error. Check your internet connection.",
-      "auth/popup-closed-by-user":
-        "Google login was cancelled.",
-      "auth/popup-blocked":
-        "Allow popups in your browser and try again.",
-      "auth/unauthorized-domain":
-        "Add your website domain in Firebase Authentication settings.",
-      "auth/operation-not-allowed":
-        "Enable this sign-in method in Firebase Console.",
-      "auth/user-disabled":
-        "This account has been disabled."
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAz11OV3cJv_PWBqKDVZuJ2hMd_at1kLV4",
+      authDomain: "project-4567f.firebaseapp.com",
+      projectId: "project-4567f",
+      storageBucket: "project-4567f.firebasestorage.app",
+      messagingSenderId: "836681219911",
+      appId: "1:836681219911:web:d47e7882e64184a1c75662",
+      measurementId: "G-QYCFMJQRWN"
     };
 
-    return errors[error.code] ||
-      "Something went wrong: " + (error.message || error.code);
-  }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-  // Check required HTML elements
-  if (!form || !emailInput || !passwordInput || !loginButton) {
-    showMessage(
-      "Login form elements are missing. Check your HTML IDs."
-    );
-    throw new Error("Required login HTML elements are missing.");
-  }
+    const googleProvider = new GoogleAuthProvider();
 
-  // EMAIL AND PASSWORD LOGIN
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    googleProvider.setCustomParameters({
+      prompt: "select_account"
+    });
 
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+    const form = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
 
-    if (!email || !password) {
-      showMessage("Please enter your email and password.");
-      return;
+    const loginButton = document.getElementById("loginButton");
+    const googleButton = document.getElementById("googleLogin");
+    const forgotButton = document.getElementById("forgotPassword");
+    const toggleButton = document.getElementById("togglePassword");
+    const message = document.getElementById("message");
+
+    function showMessage(text, success = false) {
+      message.style.display = "block";
+      message.textContent = text;
+
+      message.style.background = success
+        ? "#dcfce7"
+        : "#fee2e2";
+
+      message.style.color = success
+        ? "#166534"
+        : "#991b1b";
     }
 
-    loginButton.disabled = true;
-    loginButton.textContent = "Logging in...";
+    function friendlyError(error) {
+      const errors = {
+        "auth/invalid-email":
+          "Please enter a valid email address.",
 
-    if (googleButton) googleButton.disabled = true;
-    if (forgotButton) forgotButton.disabled = true;
+        "auth/invalid-credential":
+          "Incorrect email or password.",
 
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
+        "auth/user-not-found":
+          "No account found with this email.",
 
-      showMessage("Login successful! Opening dashboard...", true);
+        "auth/wrong-password":
+          "Incorrect password.",
 
-      setTimeout(() => {
-        window.location.href = "./dashboard.html";
-      }, 700);
+        "auth/too-many-requests":
+          "Too many attempts. Please try again later.",
 
-    } catch (error) {
-      console.error("Email login error:", error);
-      showMessage(friendlyError(error));
+        "auth/network-request-failed":
+          "Network error. Check your internet connection.",
 
-    } finally {
-      loginButton.disabled = false;
-      loginButton.textContent = "LOGIN";
+        "auth/popup-closed-by-user":
+          "Google login was cancelled.",
 
-      if (googleButton) googleButton.disabled = false;
-      if (forgotButton) forgotButton.disabled = false;
+        "auth/popup-blocked":
+          "Allow popups in your browser and try again.",
+
+        "auth/unauthorized-domain":
+          "Add your website domain in Firebase Authentication settings.",
+
+        "auth/operation-not-allowed":
+          "Enable this sign-in method in Firebase Console.",
+
+        "auth/user-disabled":
+          "This account has been disabled."
+      };
+
+      return errors[error.code] ||
+        "Something went wrong. Please try again.";
     }
-  });
 
-  // FORGOT PASSWORD
-  if (forgotButton) {
-    forgotButton.addEventListener("click", async (event) => {
+    // EMAIL AND PASSWORD LOGIN
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        showMessage("Please enter both email and password.");
+        return;
+      }
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Logging in...";
+      googleButton.disabled = true;
+
+      try {
+        // Login stays active only during the current browser session.
+        await setPersistence(auth, browserSessionPersistence);
+
+        await signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        showMessage(
+          "Login successful! Opening dashboard...",
+          true
+        );
+
+        window.location.replace("./dashboard.html");
+
+      } catch (error) {
+        console.error("Email login error:", error);
+        showMessage(friendlyError(error));
+
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "LOGIN";
+        googleButton.disabled = false;
+      }
+    });
+
+    // FORGOT PASSWORD
+    forgotButton.addEventListener("click", async () => {
       const email = emailInput.value.trim();
 
       if (!email) {
@@ -497,67 +504,64 @@
 
       try {
         await sendPasswordResetEmail(auth, email);
+
         showMessage(
-          "If an account exists for this email, a reset email will be sent. Check your inbox.",
+          "If an account exists for this email, a reset email will be sent.",
           true
         );
+
       } catch (error) {
         console.error("Password reset error:", error);
         showMessage(friendlyError(error));
+
       } finally {
         forgotButton.disabled = false;
         forgotButton.textContent = "Forgot Password?";
       }
     });
-  }
 
-  // GOOGLE LOGIN
-  if (googleButton) {
-    googleButton.addEventListener("click", async (event) => {
-      event.preventDefault();
+    // GOOGLE LOGIN
+    googleButton.addEventListener("click", async () => {
 
       googleButton.disabled = true;
       googleButton.textContent = "Connecting to Google...";
-
-      if (loginButton) loginButton.disabled = true;
+      loginButton.disabled = true;
 
       try {
+        await setPersistence(auth, browserSessionPersistence);
+
         await signInWithPopup(auth, googleProvider);
 
-        showMessage("Google login successful! Opening dashboard...", true);
+        showMessage(
+          "Google login successful! Opening dashboard...",
+          true
+        );
 
-        setTimeout(() => {
-          window.location.href = "./dashboard.html";
-        }, 700);
+        window.location.replace("./dashboard.html");
 
       } catch (error) {
         console.error("Google login error:", error);
         showMessage(friendlyError(error));
+
       } finally {
         googleButton.disabled = false;
         googleButton.textContent = "Continue with Google";
-
-        if (loginButton) loginButton.disabled = false;
+        loginButton.disabled = false;
       }
     });
-  }
 
-  // SHOW / HIDE PASSWORD
-  if (toggleButton) {
-    toggleButton.addEventListener("click", (event) => {
-      event.preventDefault();
+    // SHOW AND HIDE PASSWORD
+    toggleButton.addEventListener("click", () => {
 
       const hidden = passwordInput.type === "password";
 
       passwordInput.type = hidden ? "text" : "password";
-      toggleButton.textContent = hidden ? "Hide" : "Show";
-      toggleButton.setAttribute("aria-label",
-        hidden ? "Hide password" : "Show password");
-    });
-  }
 
-  console.log("Firebase Login initialized successfully.");
-</script>
+      toggleButton.textContent = hidden ? "Hide" : "Show";
+
+    });
+
+  </script>
+
 </body>
 </html>
-
